@@ -1,0 +1,5 @@
+if(EXISTS "/workspace/build/utsoa/utsoa[1]_tests.cmake")
+  include("/workspace/build/utsoa/utsoa[1]_tests.cmake")
+else()
+  add_test(utsoa_NOT_BUILT utsoa_NOT_BUILT)
+endif()

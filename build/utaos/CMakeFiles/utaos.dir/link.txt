@@ -1,0 +1,1 @@
+/usr/bin/c++ --coverage -Wl,--dependency-file=CMakeFiles/utaos.dir/link.d CMakeFiles/utaos.dir/__/aos/src/render_aos_core.cpp.o CMakeFiles/utaos.dir/test_aos.cpp.o -o utaos  ../common/libcommon.a ../lib/libgtest_main.a ../lib/libgtest.a

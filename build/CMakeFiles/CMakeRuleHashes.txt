@@ -1,0 +1,7 @@
+# Hashes of file build rules.
+c15644a17203423ebb0f5a552cdebea1 utaos/CMakeFiles/coverage-utaos
+d8f072f55c9c670e614aef77b299f866 utaos/CMakeFiles/coverage-utaos-clean
+376dfb62b1007562a8ead79e1955df31 utcommon/CMakeFiles/coverage-utcommon
+2c26d1a4eff3556551a1fb6e916d37a6 utcommon/CMakeFiles/coverage-utcommon-clean
+fed3c1bd8199bfd52274614929e2d308 utsoa/CMakeFiles/coverage-utsoa
+8537c4e70340cff34bea8f34a5ec5cd5 utsoa/CMakeFiles/coverage-utsoa-clean

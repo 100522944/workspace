@@ -1,0 +1,1808 @@
+Start testing: Nov 22 17:48 UTC
+----------------------------------------------------------
+1/65 Testing: VectorTest.DefaultConstructor
+1/65 Test: VectorTest.DefaultConstructor
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=VectorTest.DefaultConstructor" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"VectorTest.DefaultConstructor" start time: Nov 22 17:48 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = VectorTest.DefaultConstructor
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from VectorTest
+[ RUN      ] VectorTest.DefaultConstructor
+[       OK ] VectorTest.DefaultConstructor (0 ms)
+[----------] 1 test from VectorTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.80 sec
+----------------------------------------------------------
+Test Passed.
+"VectorTest.DefaultConstructor" end time: Nov 22 17:48 UTC
+"VectorTest.DefaultConstructor" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/65 Testing: VectorTest.ValueConstructor
+2/65 Test: VectorTest.ValueConstructor
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=VectorTest.ValueConstructor" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"VectorTest.ValueConstructor" start time: Nov 22 17:48 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = VectorTest.ValueConstructor
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from VectorTest
+[ RUN      ] VectorTest.ValueConstructor
+[       OK ] VectorTest.ValueConstructor (0 ms)
+[----------] 1 test from VectorTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.80 sec
+----------------------------------------------------------
+Test Passed.
+"VectorTest.ValueConstructor" end time: Nov 22 17:48 UTC
+"VectorTest.ValueConstructor" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/65 Testing: VectorTest.Setters
+3/65 Test: VectorTest.Setters
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=VectorTest.Setters" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"VectorTest.Setters" start time: Nov 22 17:48 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = VectorTest.Setters
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from VectorTest
+[ RUN      ] VectorTest.Setters
+[       OK ] VectorTest.Setters (0 ms)
+[----------] 1 test from VectorTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.79 sec
+----------------------------------------------------------
+Test Passed.
+"VectorTest.Setters" end time: Nov 22 17:48 UTC
+"VectorTest.Setters" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/65 Testing: VectorTest.OperatorAddition
+4/65 Test: VectorTest.OperatorAddition
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=VectorTest.OperatorAddition" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"VectorTest.OperatorAddition" start time: Nov 22 17:48 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = VectorTest.OperatorAddition
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from VectorTest
+[ RUN      ] VectorTest.OperatorAddition
+[       OK ] VectorTest.OperatorAddition (0 ms)
+[----------] 1 test from VectorTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.67 sec
+----------------------------------------------------------
+Test Passed.
+"VectorTest.OperatorAddition" end time: Nov 22 17:48 UTC
+"VectorTest.OperatorAddition" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/65 Testing: VectorTest.OperatorSubtraction
+5/65 Test: VectorTest.OperatorSubtraction
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=VectorTest.OperatorSubtraction" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"VectorTest.OperatorSubtraction" start time: Nov 22 17:48 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = VectorTest.OperatorSubtraction
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from VectorTest
+[ RUN      ] VectorTest.OperatorSubtraction
+[       OK ] VectorTest.OperatorSubtraction (0 ms)
+[----------] 1 test from VectorTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.75 sec
+----------------------------------------------------------
+Test Passed.
+"VectorTest.OperatorSubtraction" end time: Nov 22 17:48 UTC
+"VectorTest.OperatorSubtraction" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/65 Testing: VectorTest.OperatorScalarMultiplication
+6/65 Test: VectorTest.OperatorScalarMultiplication
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=VectorTest.OperatorScalarMultiplication" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"VectorTest.OperatorScalarMultiplication" start time: Nov 22 17:48 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = VectorTest.OperatorScalarMultiplication
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from VectorTest
+[ RUN      ] VectorTest.OperatorScalarMultiplication
+[       OK ] VectorTest.OperatorScalarMultiplication (0 ms)
+[----------] 1 test from VectorTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.72 sec
+----------------------------------------------------------
+Test Passed.
+"VectorTest.OperatorScalarMultiplication" end time: Nov 22 17:48 UTC
+"VectorTest.OperatorScalarMultiplication" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/65 Testing: VectorTest.OperatorScalarDivision
+7/65 Test: VectorTest.OperatorScalarDivision
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=VectorTest.OperatorScalarDivision" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"VectorTest.OperatorScalarDivision" start time: Nov 22 17:48 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = VectorTest.OperatorScalarDivision
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from VectorTest
+[ RUN      ] VectorTest.OperatorScalarDivision
+[       OK ] VectorTest.OperatorScalarDivision (0 ms)
+[----------] 1 test from VectorTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.71 sec
+----------------------------------------------------------
+Test Passed.
+"VectorTest.OperatorScalarDivision" end time: Nov 22 17:48 UTC
+"VectorTest.OperatorScalarDivision" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/65 Testing: VectorTest.DotProduct
+8/65 Test: VectorTest.DotProduct
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=VectorTest.DotProduct" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"VectorTest.DotProduct" start time: Nov 22 17:48 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = VectorTest.DotProduct
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from VectorTest
+[ RUN      ] VectorTest.DotProduct
+[       OK ] VectorTest.DotProduct (0 ms)
+[----------] 1 test from VectorTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.94 sec
+----------------------------------------------------------
+Test Passed.
+"VectorTest.DotProduct" end time: Nov 22 17:48 UTC
+"VectorTest.DotProduct" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/65 Testing: VectorTest.CrossProduct
+9/65 Test: VectorTest.CrossProduct
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=VectorTest.CrossProduct" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"VectorTest.CrossProduct" start time: Nov 22 17:48 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = VectorTest.CrossProduct
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from VectorTest
+[ RUN      ] VectorTest.CrossProduct
+[       OK ] VectorTest.CrossProduct (0 ms)
+[----------] 1 test from VectorTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.70 sec
+----------------------------------------------------------
+Test Passed.
+"VectorTest.CrossProduct" end time: Nov 22 17:48 UTC
+"VectorTest.CrossProduct" time elapsed: 00:00:00
+----------------------------------------------------------
+
+10/65 Testing: VectorTest.Magnitude
+10/65 Test: VectorTest.Magnitude
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=VectorTest.Magnitude" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"VectorTest.Magnitude" start time: Nov 22 17:48 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = VectorTest.Magnitude
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from VectorTest
+[ RUN      ] VectorTest.Magnitude
+[       OK ] VectorTest.Magnitude (0 ms)
+[----------] 1 test from VectorTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.73 sec
+----------------------------------------------------------
+Test Passed.
+"VectorTest.Magnitude" end time: Nov 22 17:48 UTC
+"VectorTest.Magnitude" time elapsed: 00:00:00
+----------------------------------------------------------
+
+11/65 Testing: VectorTest.Normalize
+11/65 Test: VectorTest.Normalize
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=VectorTest.Normalize" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"VectorTest.Normalize" start time: Nov 22 17:48 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = VectorTest.Normalize
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from VectorTest
+[ RUN      ] VectorTest.Normalize
+[       OK ] VectorTest.Normalize (0 ms)
+[----------] 1 test from VectorTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.79 sec
+----------------------------------------------------------
+Test Passed.
+"VectorTest.Normalize" end time: Nov 22 17:48 UTC
+"VectorTest.Normalize" time elapsed: 00:00:00
+----------------------------------------------------------
+
+12/65 Testing: VectorTest.NormalizeZeroVector
+12/65 Test: VectorTest.NormalizeZeroVector
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=VectorTest.NormalizeZeroVector" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"VectorTest.NormalizeZeroVector" start time: Nov 22 17:48 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = VectorTest.NormalizeZeroVector
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from VectorTest
+[ RUN      ] VectorTest.NormalizeZeroVector
+[       OK ] VectorTest.NormalizeZeroVector (0 ms)
+[----------] 1 test from VectorTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.60 sec
+----------------------------------------------------------
+Test Passed.
+"VectorTest.NormalizeZeroVector" end time: Nov 22 17:48 UTC
+"VectorTest.NormalizeZeroVector" time elapsed: 00:00:00
+----------------------------------------------------------
+
+13/65 Testing: RayTest.ConstructorNormalizesDirection
+13/65 Test: RayTest.ConstructorNormalizesDirection
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=RayTest.ConstructorNormalizesDirection" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"RayTest.ConstructorNormalizesDirection" start time: Nov 22 17:48 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = RayTest.ConstructorNormalizesDirection
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RayTest
+[ RUN      ] RayTest.ConstructorNormalizesDirection
+[       OK ] RayTest.ConstructorNormalizesDirection (0 ms)
+[----------] 1 test from RayTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.61 sec
+----------------------------------------------------------
+Test Passed.
+"RayTest.ConstructorNormalizesDirection" end time: Nov 22 17:48 UTC
+"RayTest.ConstructorNormalizesDirection" time elapsed: 00:00:00
+----------------------------------------------------------
+
+14/65 Testing: MaterialTest.ValidConstruction
+14/65 Test: MaterialTest.ValidConstruction
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=MaterialTest.ValidConstruction" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"MaterialTest.ValidConstruction" start time: Nov 22 17:48 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = MaterialTest.ValidConstruction
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from MaterialTest
+[ RUN      ] MaterialTest.ValidConstruction
+[       OK ] MaterialTest.ValidConstruction (0 ms)
+[----------] 1 test from MaterialTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.64 sec
+----------------------------------------------------------
+Test Passed.
+"MaterialTest.ValidConstruction" end time: Nov 22 17:48 UTC
+"MaterialTest.ValidConstruction" time elapsed: 00:00:00
+----------------------------------------------------------
+
+15/65 Testing: MaterialTest.ThrowsOnInvalidRGB
+15/65 Test: MaterialTest.ThrowsOnInvalidRGB
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=MaterialTest.ThrowsOnInvalidRGB" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"MaterialTest.ThrowsOnInvalidRGB" start time: Nov 22 17:48 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = MaterialTest.ThrowsOnInvalidRGB
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from MaterialTest
+[ RUN      ] MaterialTest.ThrowsOnInvalidRGB
+[       OK ] MaterialTest.ThrowsOnInvalidRGB (1 ms)
+[----------] 1 test from MaterialTest (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.66 sec
+----------------------------------------------------------
+Test Passed.
+"MaterialTest.ThrowsOnInvalidRGB" end time: Nov 22 17:48 UTC
+"MaterialTest.ThrowsOnInvalidRGB" time elapsed: 00:00:00
+----------------------------------------------------------
+
+16/65 Testing: MaterialTest.ThrowsOnInvalidMetalDiffusion
+16/65 Test: MaterialTest.ThrowsOnInvalidMetalDiffusion
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=MaterialTest.ThrowsOnInvalidMetalDiffusion" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"MaterialTest.ThrowsOnInvalidMetalDiffusion" start time: Nov 22 17:48 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = MaterialTest.ThrowsOnInvalidMetalDiffusion
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from MaterialTest
+[ RUN      ] MaterialTest.ThrowsOnInvalidMetalDiffusion
+[       OK ] MaterialTest.ThrowsOnInvalidMetalDiffusion (1 ms)
+[----------] 1 test from MaterialTest (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.69 sec
+----------------------------------------------------------
+Test Passed.
+"MaterialTest.ThrowsOnInvalidMetalDiffusion" end time: Nov 22 17:48 UTC
+"MaterialTest.ThrowsOnInvalidMetalDiffusion" time elapsed: 00:00:00
+----------------------------------------------------------
+
+17/65 Testing: MaterialTest.ThrowsOnInvalidRefraction
+17/65 Test: MaterialTest.ThrowsOnInvalidRefraction
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=MaterialTest.ThrowsOnInvalidRefraction" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"MaterialTest.ThrowsOnInvalidRefraction" start time: Nov 22 17:48 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = MaterialTest.ThrowsOnInvalidRefraction
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from MaterialTest
+[ RUN      ] MaterialTest.ThrowsOnInvalidRefraction
+[       OK ] MaterialTest.ThrowsOnInvalidRefraction (0 ms)
+[----------] 1 test from MaterialTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.81 sec
+----------------------------------------------------------
+Test Passed.
+"MaterialTest.ThrowsOnInvalidRefraction" end time: Nov 22 17:48 UTC
+"MaterialTest.ThrowsOnInvalidRefraction" time elapsed: 00:00:00
+----------------------------------------------------------
+
+18/65 Testing: CylinderTest.ValidConstructionAndGetters
+18/65 Test: CylinderTest.ValidConstructionAndGetters
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=CylinderTest.ValidConstructionAndGetters" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"CylinderTest.ValidConstructionAndGetters" start time: Nov 22 17:48 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = CylinderTest.ValidConstructionAndGetters
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from CylinderTest
+[ RUN      ] CylinderTest.ValidConstructionAndGetters
+[       OK ] CylinderTest.ValidConstructionAndGetters (0 ms)
+[----------] 1 test from CylinderTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.93 sec
+----------------------------------------------------------
+Test Passed.
+"CylinderTest.ValidConstructionAndGetters" end time: Nov 22 17:48 UTC
+"CylinderTest.ValidConstructionAndGetters" time elapsed: 00:00:00
+----------------------------------------------------------
+
+19/65 Testing: CylinderTest.ThrowsOnInvalidRadius
+19/65 Test: CylinderTest.ThrowsOnInvalidRadius
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=CylinderTest.ThrowsOnInvalidRadius" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"CylinderTest.ThrowsOnInvalidRadius" start time: Nov 22 17:48 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = CylinderTest.ThrowsOnInvalidRadius
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from CylinderTest
+[ RUN      ] CylinderTest.ThrowsOnInvalidRadius
+[       OK ] CylinderTest.ThrowsOnInvalidRadius (1 ms)
+[----------] 1 test from CylinderTest (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.71 sec
+----------------------------------------------------------
+Test Passed.
+"CylinderTest.ThrowsOnInvalidRadius" end time: Nov 22 17:48 UTC
+"CylinderTest.ThrowsOnInvalidRadius" time elapsed: 00:00:00
+----------------------------------------------------------
+
+20/65 Testing: CylinderTest.SetterThrowsOnInvalidRadius
+20/65 Test: CylinderTest.SetterThrowsOnInvalidRadius
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=CylinderTest.SetterThrowsOnInvalidRadius" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"CylinderTest.SetterThrowsOnInvalidRadius" start time: Nov 22 17:48 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = CylinderTest.SetterThrowsOnInvalidRadius
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from CylinderTest
+[ RUN      ] CylinderTest.SetterThrowsOnInvalidRadius
+[       OK ] CylinderTest.SetterThrowsOnInvalidRadius (1 ms)
+[----------] 1 test from CylinderTest (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.77 sec
+----------------------------------------------------------
+Test Passed.
+"CylinderTest.SetterThrowsOnInvalidRadius" end time: Nov 22 17:48 UTC
+"CylinderTest.SetterThrowsOnInvalidRadius" time elapsed: 00:00:00
+----------------------------------------------------------
+
+21/65 Testing: SphereTest.ValidConstructionAndGetters
+21/65 Test: SphereTest.ValidConstructionAndGetters
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=SphereTest.ValidConstructionAndGetters" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"SphereTest.ValidConstructionAndGetters" start time: Nov 22 17:48 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = SphereTest.ValidConstructionAndGetters
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SphereTest
+[ RUN      ] SphereTest.ValidConstructionAndGetters
+[       OK ] SphereTest.ValidConstructionAndGetters (0 ms)
+[----------] 1 test from SphereTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.81 sec
+----------------------------------------------------------
+Test Passed.
+"SphereTest.ValidConstructionAndGetters" end time: Nov 22 17:48 UTC
+"SphereTest.ValidConstructionAndGetters" time elapsed: 00:00:00
+----------------------------------------------------------
+
+22/65 Testing: SphereTest.ThrowsOnInvalidRadius
+22/65 Test: SphereTest.ThrowsOnInvalidRadius
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=SphereTest.ThrowsOnInvalidRadius" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"SphereTest.ThrowsOnInvalidRadius" start time: Nov 22 17:48 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = SphereTest.ThrowsOnInvalidRadius
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SphereTest
+[ RUN      ] SphereTest.ThrowsOnInvalidRadius
+[       OK ] SphereTest.ThrowsOnInvalidRadius (1 ms)
+[----------] 1 test from SphereTest (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.87 sec
+----------------------------------------------------------
+Test Passed.
+"SphereTest.ThrowsOnInvalidRadius" end time: Nov 22 17:48 UTC
+"SphereTest.ThrowsOnInvalidRadius" time elapsed: 00:00:00
+----------------------------------------------------------
+
+23/65 Testing: SphereTest.SetterThrowsOnInvalidRadius
+23/65 Test: SphereTest.SetterThrowsOnInvalidRadius
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=SphereTest.SetterThrowsOnInvalidRadius" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"SphereTest.SetterThrowsOnInvalidRadius" start time: Nov 22 17:48 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = SphereTest.SetterThrowsOnInvalidRadius
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SphereTest
+[ RUN      ] SphereTest.SetterThrowsOnInvalidRadius
+[       OK ] SphereTest.SetterThrowsOnInvalidRadius (1 ms)
+[----------] 1 test from SphereTest (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.84 sec
+----------------------------------------------------------
+Test Passed.
+"SphereTest.SetterThrowsOnInvalidRadius" end time: Nov 22 17:48 UTC
+"SphereTest.SetterThrowsOnInvalidRadius" time elapsed: 00:00:00
+----------------------------------------------------------
+
+24/65 Testing: ViewpointTest.CenterPixelRay
+24/65 Test: ViewpointTest.CenterPixelRay
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=ViewpointTest.CenterPixelRay" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"ViewpointTest.CenterPixelRay" start time: Nov 22 17:48 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = ViewpointTest.CenterPixelRay
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ViewpointTest
+[ RUN      ] ViewpointTest.CenterPixelRay
+[       OK ] ViewpointTest.CenterPixelRay (0 ms)
+[----------] 1 test from ViewpointTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.64 sec
+----------------------------------------------------------
+Test Passed.
+"ViewpointTest.CenterPixelRay" end time: Nov 22 17:48 UTC
+"ViewpointTest.CenterPixelRay" time elapsed: 00:00:00
+----------------------------------------------------------
+
+25/65 Testing: ImageParams.ParsesFullValidConfig
+25/65 Test: ImageParams.ParsesFullValidConfig
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=ImageParams.ParsesFullValidConfig" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"ImageParams.ParsesFullValidConfig" start time: Nov 22 17:48 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = ImageParams.ParsesFullValidConfig
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ImageParams
+[ RUN      ] ImageParams.ParsesFullValidConfig
+[       OK ] ImageParams.ParsesFullValidConfig (2 ms)
+[----------] 1 test from ImageParams (2 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (2 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.67 sec
+----------------------------------------------------------
+Test Passed.
+"ImageParams.ParsesFullValidConfig" end time: Nov 22 17:48 UTC
+"ImageParams.ParsesFullValidConfig" time elapsed: 00:00:00
+----------------------------------------------------------
+
+26/65 Testing: ImageParams.AspectRatioMustBePositive
+26/65 Test: ImageParams.AspectRatioMustBePositive
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=ImageParams.AspectRatioMustBePositive" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"ImageParams.AspectRatioMustBePositive" start time: Nov 22 17:48 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = ImageParams.AspectRatioMustBePositive
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ImageParams
+[ RUN      ] ImageParams.AspectRatioMustBePositive
+Error: aspect_ratio values must be positive [aspect_ratio]
+Line: "aspect_ratio: 0 9"
+Error: aspect_ratio values must be positive [aspect_ratio]
+Line: "aspect_ratio: 16 -1"
+[       OK ] ImageParams.AspectRatioMustBePositive (1 ms)
+[----------] 1 test from ImageParams (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.64 sec
+----------------------------------------------------------
+Test Passed.
+"ImageParams.AspectRatioMustBePositive" end time: Nov 22 17:48 UTC
+"ImageParams.AspectRatioMustBePositive" time elapsed: 00:00:00
+----------------------------------------------------------
+
+27/65 Testing: ImageParams.ImageWidthMustBePositive
+27/65 Test: ImageParams.ImageWidthMustBePositive
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=ImageParams.ImageWidthMustBePositive" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"ImageParams.ImageWidthMustBePositive" start time: Nov 22 17:48 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = ImageParams.ImageWidthMustBePositive
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ImageParams
+[ RUN      ] ImageParams.ImageWidthMustBePositive
+Error: image_width must be positive [image_width]
+Line: "image_width: 0"
+[       OK ] ImageParams.ImageWidthMustBePositive (0 ms)
+[----------] 1 test from ImageParams (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.83 sec
+----------------------------------------------------------
+Test Passed.
+"ImageParams.ImageWidthMustBePositive" end time: Nov 22 17:49 UTC
+"ImageParams.ImageWidthMustBePositive" time elapsed: 00:00:00
+----------------------------------------------------------
+
+28/65 Testing: ImageParams.FieldOfViewOpenInterval
+28/65 Test: ImageParams.FieldOfViewOpenInterval
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=ImageParams.FieldOfViewOpenInterval" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"ImageParams.FieldOfViewOpenInterval" start time: Nov 22 17:49 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = ImageParams.FieldOfViewOpenInterval
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ImageParams
+[ RUN      ] ImageParams.FieldOfViewOpenInterval
+Error: field_of_view must be in (0,180) [field_of_view]
+Line: "field_of_view: 0"
+Error: field_of_view must be in (0,180) [field_of_view]
+Line: "field_of_view: 180"
+Error: field_of_view must be in (0,180) [field_of_view]
+Line: "field_of_view: -10"
+[       OK ] ImageParams.FieldOfViewOpenInterval (1 ms)
+[----------] 1 test from ImageParams (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.85 sec
+----------------------------------------------------------
+Test Passed.
+"ImageParams.FieldOfViewOpenInterval" end time: Nov 22 17:49 UTC
+"ImageParams.FieldOfViewOpenInterval" time elapsed: 00:00:00
+----------------------------------------------------------
+
+29/65 Testing: ImageParams.SamplesPerPixelAndDepthMustBePositive
+29/65 Test: ImageParams.SamplesPerPixelAndDepthMustBePositive
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=ImageParams.SamplesPerPixelAndDepthMustBePositive" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"ImageParams.SamplesPerPixelAndDepthMustBePositive" start time: Nov 22 17:49 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = ImageParams.SamplesPerPixelAndDepthMustBePositive
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ImageParams
+[ RUN      ] ImageParams.SamplesPerPixelAndDepthMustBePositive
+Error: samples_per_pixel must be positive [samples_per_pixel]
+Line: "samples_per_pixel: 0"
+Error: max_depth must be positive [max_depth]
+Line: "max_depth: 0"
+[       OK ] ImageParams.SamplesPerPixelAndDepthMustBePositive (1 ms)
+[----------] 1 test from ImageParams (2 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (2 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.81 sec
+----------------------------------------------------------
+Test Passed.
+"ImageParams.SamplesPerPixelAndDepthMustBePositive" end time: Nov 22 17:49 UTC
+"ImageParams.SamplesPerPixelAndDepthMustBePositive" time elapsed: 00:00:00
+----------------------------------------------------------
+
+30/65 Testing: ImageParams.SeedsMustBeNonNegative
+30/65 Test: ImageParams.SeedsMustBeNonNegative
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=ImageParams.SeedsMustBeNonNegative" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"ImageParams.SeedsMustBeNonNegative" start time: Nov 22 17:49 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = ImageParams.SeedsMustBeNonNegative
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ImageParams
+[ RUN      ] ImageParams.SeedsMustBeNonNegative
+Error: material_rng_seed must be non-negative [material_rng_seed]
+Line: "material_rng_seed: -1"
+Error: ray_rng_seed must be non-negative [ray_rng_seed]
+Line: "ray_rng_seed: -5"
+[       OK ] ImageParams.SeedsMustBeNonNegative (1 ms)
+[----------] 1 test from ImageParams (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.86 sec
+----------------------------------------------------------
+Test Passed.
+"ImageParams.SeedsMustBeNonNegative" end time: Nov 22 17:49 UTC
+"ImageParams.SeedsMustBeNonNegative" time elapsed: 00:00:00
+----------------------------------------------------------
+
+31/65 Testing: ImageParams.BackgroundColorsAreInUnitInterval
+31/65 Test: ImageParams.BackgroundColorsAreInUnitInterval
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=ImageParams.BackgroundColorsAreInUnitInterval" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"ImageParams.BackgroundColorsAreInUnitInterval" start time: Nov 22 17:49 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = ImageParams.BackgroundColorsAreInUnitInterval
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ImageParams
+[ RUN      ] ImageParams.BackgroundColorsAreInUnitInterval
+Error: background_dark_color values must be in [0,1] [background_dark_color]
+Line: "background_dark_color: -0.1 0 0"
+Error: background_dark_color values must be in [0,1] [background_dark_color]
+Line: "background_dark_color: 0 0 1.1"
+Error: background_light_color values must be in [0,1] [background_light_color]
+Line: "background_light_color: 0 2 0"
+[       OK ] ImageParams.BackgroundColorsAreInUnitInterval (0 ms)
+[----------] 1 test from ImageParams (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.62 sec
+----------------------------------------------------------
+Test Passed.
+"ImageParams.BackgroundColorsAreInUnitInterval" end time: Nov 22 17:49 UTC
+"ImageParams.BackgroundColorsAreInUnitInterval" time elapsed: 00:00:00
+----------------------------------------------------------
+
+32/65 Testing: ImageParams.CameraVectorsRequireThreeValues
+32/65 Test: ImageParams.CameraVectorsRequireThreeValues
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=ImageParams.CameraVectorsRequireThreeValues" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"ImageParams.CameraVectorsRequireThreeValues" start time: Nov 22 17:49 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = ImageParams.CameraVectorsRequireThreeValues
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ImageParams
+[ RUN      ] ImageParams.CameraVectorsRequireThreeValues
+Error: Invalid values for camera_position [camera_position]
+Line: "camera_position: 0 1"
+Error: Invalid values for camera_target [camera_target]
+Line: "camera_target: 0 1"
+Error: Invalid values for camera_north [camera_north]
+Line: "camera_north: 0 1"
+[       OK ] ImageParams.CameraVectorsRequireThreeValues (1 ms)
+[----------] 1 test from ImageParams (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.59 sec
+----------------------------------------------------------
+Test Passed.
+"ImageParams.CameraVectorsRequireThreeValues" end time: Nov 22 17:49 UTC
+"ImageParams.CameraVectorsRequireThreeValues" time elapsed: 00:00:00
+----------------------------------------------------------
+
+33/65 Testing: ImageParams.MalformedKeyMissingColon
+33/65 Test: ImageParams.MalformedKeyMissingColon
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=ImageParams.MalformedKeyMissingColon" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"ImageParams.MalformedKeyMissingColon" start time: Nov 22 17:49 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = ImageParams.MalformedKeyMissingColon
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ImageParams
+[ RUN      ] ImageParams.MalformedKeyMissingColon
+Error: Malformed configuration key (missing ':') [image_width]
+Line: "image_width 800"
+[       OK ] ImageParams.MalformedKeyMissingColon (1 ms)
+[----------] 1 test from ImageParams (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.89 sec
+----------------------------------------------------------
+Test Passed.
+"ImageParams.MalformedKeyMissingColon" end time: Nov 22 17:49 UTC
+"ImageParams.MalformedKeyMissingColon" time elapsed: 00:00:00
+----------------------------------------------------------
+
+34/65 Testing: ImageParams.UnknownKey
+34/65 Test: ImageParams.UnknownKey
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=ImageParams.UnknownKey" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"ImageParams.UnknownKey" start time: Nov 22 17:49 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = ImageParams.UnknownKey
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ImageParams
+[ RUN      ] ImageParams.UnknownKey
+Error: Unknown configuration key [unknown_thing]
+Line: "unknown_thing: 1 2 3"
+[       OK ] ImageParams.UnknownKey (1 ms)
+[----------] 1 test from ImageParams (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.83 sec
+----------------------------------------------------------
+Test Passed.
+"ImageParams.UnknownKey" end time: Nov 22 17:49 UTC
+"ImageParams.UnknownKey" time elapsed: 00:00:00
+----------------------------------------------------------
+
+35/65 Testing: ImageParams.ExtraDataAfterValueTriggersError
+35/65 Test: ImageParams.ExtraDataAfterValueTriggersError
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=ImageParams.ExtraDataAfterValueTriggersError" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"ImageParams.ExtraDataAfterValueTriggersError" start time: Nov 22 17:49 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = ImageParams.ExtraDataAfterValueTriggersError
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ImageParams
+[ RUN      ] ImageParams.ExtraDataAfterValueTriggersError
+Error: Extra data after configuration value [image_width]
+Line: "image_width: 800 EXTRA"
+Error: Extra data after configuration value [aspect_ratio]
+Line: "aspect_ratio: 16 9 EXTRA"
+Error: Extra data after configuration value [camera_position]
+Line: "camera_position: 0 0 0 EXTRA"
+[       OK ] ImageParams.ExtraDataAfterValueTriggersError (1 ms)
+[----------] 1 test from ImageParams (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.78 sec
+----------------------------------------------------------
+Test Passed.
+"ImageParams.ExtraDataAfterValueTriggersError" end time: Nov 22 17:49 UTC
+"ImageParams.ExtraDataAfterValueTriggersError" time elapsed: 00:00:00
+----------------------------------------------------------
+
+36/65 Testing: ImageParams.IgnoresEmptyLines
+36/65 Test: ImageParams.IgnoresEmptyLines
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=ImageParams.IgnoresEmptyLines" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"ImageParams.IgnoresEmptyLines" start time: Nov 22 17:49 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = ImageParams.IgnoresEmptyLines
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ImageParams
+[ RUN      ] ImageParams.IgnoresEmptyLines
+[       OK ] ImageParams.IgnoresEmptyLines (0 ms)
+[----------] 1 test from ImageParams (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.82 sec
+----------------------------------------------------------
+Test Passed.
+"ImageParams.IgnoresEmptyLines" end time: Nov 22 17:49 UTC
+"ImageParams.IgnoresEmptyLines" time elapsed: 00:00:00
+----------------------------------------------------------
+
+37/65 Testing: SceneParserFileTest.ParseValidScene
+37/65 Test: SceneParserFileTest.ParseValidScene
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=SceneParserFileTest.ParseValidScene" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"SceneParserFileTest.ParseValidScene" start time: Nov 22 17:49 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = SceneParserFileTest.ParseValidScene
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SceneParserFileTest
+[ RUN      ] SceneParserFileTest.ParseValidScene
+[       OK ] SceneParserFileTest.ParseValidScene (0 ms)
+[----------] 1 test from SceneParserFileTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.78 sec
+----------------------------------------------------------
+Test Passed.
+"SceneParserFileTest.ParseValidScene" end time: Nov 22 17:49 UTC
+"SceneParserFileTest.ParseValidScene" time elapsed: 00:00:00
+----------------------------------------------------------
+
+38/65 Testing: SceneParserFileTest.ThrowOnUnknownLabel
+38/65 Test: SceneParserFileTest.ThrowOnUnknownLabel
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=SceneParserFileTest.ThrowOnUnknownLabel" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"SceneParserFileTest.ThrowOnUnknownLabel" start time: Nov 22 17:49 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = SceneParserFileTest.ThrowOnUnknownLabel
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SceneParserFileTest
+[ RUN      ] SceneParserFileTest.ThrowOnUnknownLabel
+[       OK ] SceneParserFileTest.ThrowOnUnknownLabel (2 ms)
+[----------] 1 test from SceneParserFileTest (2 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (2 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.79 sec
+----------------------------------------------------------
+Test Passed.
+"SceneParserFileTest.ThrowOnUnknownLabel" end time: Nov 22 17:49 UTC
+"SceneParserFileTest.ThrowOnUnknownLabel" time elapsed: 00:00:00
+----------------------------------------------------------
+
+39/65 Testing: SceneParserFileTest.ThrowOnDuplicateMaterial
+39/65 Test: SceneParserFileTest.ThrowOnDuplicateMaterial
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=SceneParserFileTest.ThrowOnDuplicateMaterial" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"SceneParserFileTest.ThrowOnDuplicateMaterial" start time: Nov 22 17:49 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = SceneParserFileTest.ThrowOnDuplicateMaterial
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SceneParserFileTest
+[ RUN      ] SceneParserFileTest.ThrowOnDuplicateMaterial
+[       OK ] SceneParserFileTest.ThrowOnDuplicateMaterial (1 ms)
+[----------] 1 test from SceneParserFileTest (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.77 sec
+----------------------------------------------------------
+Test Passed.
+"SceneParserFileTest.ThrowOnDuplicateMaterial" end time: Nov 22 17:49 UTC
+"SceneParserFileTest.ThrowOnDuplicateMaterial" time elapsed: 00:00:00
+----------------------------------------------------------
+
+40/65 Testing: SceneParserFileTest.ThrowOnMissingMaterial
+40/65 Test: SceneParserFileTest.ThrowOnMissingMaterial
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=SceneParserFileTest.ThrowOnMissingMaterial" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"SceneParserFileTest.ThrowOnMissingMaterial" start time: Nov 22 17:49 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = SceneParserFileTest.ThrowOnMissingMaterial
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SceneParserFileTest
+[ RUN      ] SceneParserFileTest.ThrowOnMissingMaterial
+[       OK ] SceneParserFileTest.ThrowOnMissingMaterial (2 ms)
+[----------] 1 test from SceneParserFileTest (2 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (2 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.77 sec
+----------------------------------------------------------
+Test Passed.
+"SceneParserFileTest.ThrowOnMissingMaterial" end time: Nov 22 17:49 UTC
+"SceneParserFileTest.ThrowOnMissingMaterial" time elapsed: 00:00:00
+----------------------------------------------------------
+
+41/65 Testing: SceneParserFileTest.ThrowOnExtraData
+41/65 Test: SceneParserFileTest.ThrowOnExtraData
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=SceneParserFileTest.ThrowOnExtraData" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"SceneParserFileTest.ThrowOnExtraData" start time: Nov 22 17:49 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = SceneParserFileTest.ThrowOnExtraData
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SceneParserFileTest
+[ RUN      ] SceneParserFileTest.ThrowOnExtraData
+[       OK ] SceneParserFileTest.ThrowOnExtraData (2 ms)
+[----------] 1 test from SceneParserFileTest (2 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (2 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.89 sec
+----------------------------------------------------------
+Test Passed.
+"SceneParserFileTest.ThrowOnExtraData" end time: Nov 22 17:49 UTC
+"SceneParserFileTest.ThrowOnExtraData" time elapsed: 00:00:00
+----------------------------------------------------------
+
+42/65 Testing: SceneParserFileTest.ThrowOnMissingParameters
+42/65 Test: SceneParserFileTest.ThrowOnMissingParameters
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=SceneParserFileTest.ThrowOnMissingParameters" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"SceneParserFileTest.ThrowOnMissingParameters" start time: Nov 22 17:49 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = SceneParserFileTest.ThrowOnMissingParameters
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SceneParserFileTest
+[ RUN      ] SceneParserFileTest.ThrowOnMissingParameters
+[       OK ] SceneParserFileTest.ThrowOnMissingParameters (3 ms)
+[----------] 1 test from SceneParserFileTest (3 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (3 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.77 sec
+----------------------------------------------------------
+Test Passed.
+"SceneParserFileTest.ThrowOnMissingParameters" end time: Nov 22 17:49 UTC
+"SceneParserFileTest.ThrowOnMissingParameters" time elapsed: 00:00:00
+----------------------------------------------------------
+
+43/65 Testing: SceneParserFileTest.ThrowOnInvalidValues
+43/65 Test: SceneParserFileTest.ThrowOnInvalidValues
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=SceneParserFileTest.ThrowOnInvalidValues" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"SceneParserFileTest.ThrowOnInvalidValues" start time: Nov 22 17:49 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = SceneParserFileTest.ThrowOnInvalidValues
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SceneParserFileTest
+[ RUN      ] SceneParserFileTest.ThrowOnInvalidValues
+[       OK ] SceneParserFileTest.ThrowOnInvalidValues (1 ms)
+[----------] 1 test from SceneParserFileTest (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.70 sec
+----------------------------------------------------------
+Test Passed.
+"SceneParserFileTest.ThrowOnInvalidValues" end time: Nov 22 17:49 UTC
+"SceneParserFileTest.ThrowOnInvalidValues" time elapsed: 00:00:00
+----------------------------------------------------------
+
+44/65 Testing: RenderImageAOS.WritesValidPPMHeaderAndFile
+44/65 Test: RenderImageAOS.WritesValidPPMHeaderAndFile
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=RenderImageAOS.WritesValidPPMHeaderAndFile" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"RenderImageAOS.WritesValidPPMHeaderAndFile" start time: Nov 22 17:49 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = RenderImageAOS.WritesValidPPMHeaderAndFile
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RenderImageAOS
+[ RUN      ] RenderImageAOS.WritesValidPPMHeaderAndFile
+Rendering 8x8 | Samples: 1 | Depth: 1
+Scanline 1/8Scanline 2/8Scanline 3/8Scanline 4/8Scanline 5/8Scanline 6/8Scanline 7/8Scanline 8/8
+Rendering complete.
+Image written to /tmp/aos_test_43011395808149.ppm
+[       OK ] RenderImageAOS.WritesValidPPMHeaderAndFile (54 ms)
+[----------] 1 test from RenderImageAOS (54 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (54 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.85 sec
+----------------------------------------------------------
+Test Passed.
+"RenderImageAOS.WritesValidPPMHeaderAndFile" end time: Nov 22 17:49 UTC
+"RenderImageAOS.WritesValidPPMHeaderAndFile" time elapsed: 00:00:00
+----------------------------------------------------------
+
+45/65 Testing: RenderImageSOA.WritesValidPPMHeaderAndFile
+45/65 Test: RenderImageSOA.WritesValidPPMHeaderAndFile
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=RenderImageSOA.WritesValidPPMHeaderAndFile" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"RenderImageSOA.WritesValidPPMHeaderAndFile" start time: Nov 22 17:49 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = RenderImageSOA.WritesValidPPMHeaderAndFile
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RenderImageSOA
+[ RUN      ] RenderImageSOA.WritesValidPPMHeaderAndFile
+Rendering (SOA) 8x8 | Samples: 1 | Depth: 1
+Scanline 1/8Scanline 2/8Scanline 3/8Scanline 4/8Scanline 5/8Scanline 6/8Scanline 7/8Scanline 8/8
+Rendering complete (SOA).
+SOA image written to /tmp/soa_test_43012281702887.ppm
+[       OK ] RenderImageSOA.WritesValidPPMHeaderAndFile (52 ms)
+[----------] 1 test from RenderImageSOA (52 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (52 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.79 sec
+----------------------------------------------------------
+Test Passed.
+"RenderImageSOA.WritesValidPPMHeaderAndFile" end time: Nov 22 17:49 UTC
+"RenderImageSOA.WritesValidPPMHeaderAndFile" time elapsed: 00:00:00
+----------------------------------------------------------
+
+46/65 Testing: RayIntersection.Sphere_HitFront
+46/65 Test: RayIntersection.Sphere_HitFront
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=RayIntersection.Sphere_HitFront" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"RayIntersection.Sphere_HitFront" start time: Nov 22 17:49 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = RayIntersection.Sphere_HitFront
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RayIntersection
+[ RUN      ] RayIntersection.Sphere_HitFront
+[       OK ] RayIntersection.Sphere_HitFront (0 ms)
+[----------] 1 test from RayIntersection (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.77 sec
+----------------------------------------------------------
+Test Passed.
+"RayIntersection.Sphere_HitFront" end time: Nov 22 17:49 UTC
+"RayIntersection.Sphere_HitFront" time elapsed: 00:00:00
+----------------------------------------------------------
+
+47/65 Testing: RayIntersection.Sphere_Tangent
+47/65 Test: RayIntersection.Sphere_Tangent
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=RayIntersection.Sphere_Tangent" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"RayIntersection.Sphere_Tangent" start time: Nov 22 17:49 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = RayIntersection.Sphere_Tangent
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RayIntersection
+[ RUN      ] RayIntersection.Sphere_Tangent
+[       OK ] RayIntersection.Sphere_Tangent (0 ms)
+[----------] 1 test from RayIntersection (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.76 sec
+----------------------------------------------------------
+Test Passed.
+"RayIntersection.Sphere_Tangent" end time: Nov 22 17:49 UTC
+"RayIntersection.Sphere_Tangent" time elapsed: 00:00:00
+----------------------------------------------------------
+
+48/65 Testing: RayIntersection.Sphere_Miss
+48/65 Test: RayIntersection.Sphere_Miss
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=RayIntersection.Sphere_Miss" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"RayIntersection.Sphere_Miss" start time: Nov 22 17:49 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = RayIntersection.Sphere_Miss
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RayIntersection
+[ RUN      ] RayIntersection.Sphere_Miss
+[       OK ] RayIntersection.Sphere_Miss (0 ms)
+[----------] 1 test from RayIntersection (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.85 sec
+----------------------------------------------------------
+Test Passed.
+"RayIntersection.Sphere_Miss" end time: Nov 22 17:49 UTC
+"RayIntersection.Sphere_Miss" time elapsed: 00:00:00
+----------------------------------------------------------
+
+49/65 Testing: RayIntersection.Cylinder_LateralHit
+49/65 Test: RayIntersection.Cylinder_LateralHit
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=RayIntersection.Cylinder_LateralHit" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"RayIntersection.Cylinder_LateralHit" start time: Nov 22 17:49 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = RayIntersection.Cylinder_LateralHit
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RayIntersection
+[ RUN      ] RayIntersection.Cylinder_LateralHit
+[       OK ] RayIntersection.Cylinder_LateralHit (0 ms)
+[----------] 1 test from RayIntersection (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.80 sec
+----------------------------------------------------------
+Test Passed.
+"RayIntersection.Cylinder_LateralHit" end time: Nov 22 17:49 UTC
+"RayIntersection.Cylinder_LateralHit" time elapsed: 00:00:00
+----------------------------------------------------------
+
+50/65 Testing: RayIntersection.Cylinder_TopBaseHit
+50/65 Test: RayIntersection.Cylinder_TopBaseHit
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=RayIntersection.Cylinder_TopBaseHit" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"RayIntersection.Cylinder_TopBaseHit" start time: Nov 22 17:49 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = RayIntersection.Cylinder_TopBaseHit
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RayIntersection
+[ RUN      ] RayIntersection.Cylinder_TopBaseHit
+[       OK ] RayIntersection.Cylinder_TopBaseHit (0 ms)
+[----------] 1 test from RayIntersection (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.62 sec
+----------------------------------------------------------
+Test Passed.
+"RayIntersection.Cylinder_TopBaseHit" end time: Nov 22 17:49 UTC
+"RayIntersection.Cylinder_TopBaseHit" time elapsed: 00:00:00
+----------------------------------------------------------
+
+51/65 Testing: RayIntersection.Cylinder_Miss_OutsideHeight
+51/65 Test: RayIntersection.Cylinder_Miss_OutsideHeight
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=RayIntersection.Cylinder_Miss_OutsideHeight" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"RayIntersection.Cylinder_Miss_OutsideHeight" start time: Nov 22 17:49 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = RayIntersection.Cylinder_Miss_OutsideHeight
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RayIntersection
+[ RUN      ] RayIntersection.Cylinder_Miss_OutsideHeight
+[       OK ] RayIntersection.Cylinder_Miss_OutsideHeight (0 ms)
+[----------] 1 test from RayIntersection (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.68 sec
+----------------------------------------------------------
+Test Passed.
+"RayIntersection.Cylinder_Miss_OutsideHeight" end time: Nov 22 17:49 UTC
+"RayIntersection.Cylinder_Miss_OutsideHeight" time elapsed: 00:00:00
+----------------------------------------------------------
+
+52/65 Testing: RayIntersection.ChoosesClosestAndPropagatesMaterial
+52/65 Test: RayIntersection.ChoosesClosestAndPropagatesMaterial
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=RayIntersection.ChoosesClosestAndPropagatesMaterial" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"RayIntersection.ChoosesClosestAndPropagatesMaterial" start time: Nov 22 17:49 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = RayIntersection.ChoosesClosestAndPropagatesMaterial
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RayIntersection
+[ RUN      ] RayIntersection.ChoosesClosestAndPropagatesMaterial
+[       OK ] RayIntersection.ChoosesClosestAndPropagatesMaterial (0 ms)
+[----------] 1 test from RayIntersection (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.62 sec
+----------------------------------------------------------
+Test Passed.
+"RayIntersection.ChoosesClosestAndPropagatesMaterial" end time: Nov 22 17:49 UTC
+"RayIntersection.ChoosesClosestAndPropagatesMaterial" time elapsed: 00:00:00
+----------------------------------------------------------
+
+53/65 Testing: RayIntersection.NormalCylinder_LateralPoint
+53/65 Test: RayIntersection.NormalCylinder_LateralPoint
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=RayIntersection.NormalCylinder_LateralPoint" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"RayIntersection.NormalCylinder_LateralPoint" start time: Nov 22 17:49 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = RayIntersection.NormalCylinder_LateralPoint
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RayIntersection
+[ RUN      ] RayIntersection.NormalCylinder_LateralPoint
+[       OK ] RayIntersection.NormalCylinder_LateralPoint (0 ms)
+[----------] 1 test from RayIntersection (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.67 sec
+----------------------------------------------------------
+Test Passed.
+"RayIntersection.NormalCylinder_LateralPoint" end time: Nov 22 17:49 UTC
+"RayIntersection.NormalCylinder_LateralPoint" time elapsed: 00:00:00
+----------------------------------------------------------
+
+54/65 Testing: ColorContribution.ReturnsBlackWhenDepthIsZero
+54/65 Test: ColorContribution.ReturnsBlackWhenDepthIsZero
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=ColorContribution.ReturnsBlackWhenDepthIsZero" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"ColorContribution.ReturnsBlackWhenDepthIsZero" start time: Nov 22 17:49 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = ColorContribution.ReturnsBlackWhenDepthIsZero
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ColorContribution
+[ RUN      ] ColorContribution.ReturnsBlackWhenDepthIsZero
+[       OK ] ColorContribution.ReturnsBlackWhenDepthIsZero (0 ms)
+[----------] 1 test from ColorContribution (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.57 sec
+----------------------------------------------------------
+Test Passed.
+"ColorContribution.ReturnsBlackWhenDepthIsZero" end time: Nov 22 17:49 UTC
+"ColorContribution.ReturnsBlackWhenDepthIsZero" time elapsed: 00:00:00
+----------------------------------------------------------
+
+55/65 Testing: ColorContribution.SkyGradient_UsesDarkAtBottom_LightAtTop
+55/65 Test: ColorContribution.SkyGradient_UsesDarkAtBottom_LightAtTop
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=ColorContribution.SkyGradient_UsesDarkAtBottom_LightAtTop" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"ColorContribution.SkyGradient_UsesDarkAtBottom_LightAtTop" start time: Nov 22 17:49 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = ColorContribution.SkyGradient_UsesDarkAtBottom_LightAtTop
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ColorContribution
+[ RUN      ] ColorContribution.SkyGradient_UsesDarkAtBottom_LightAtTop
+[       OK ] ColorContribution.SkyGradient_UsesDarkAtBottom_LightAtTop (0 ms)
+[----------] 1 test from ColorContribution (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.50 sec
+----------------------------------------------------------
+Test Passed.
+"ColorContribution.SkyGradient_UsesDarkAtBottom_LightAtTop" end time: Nov 22 17:49 UTC
+"ColorContribution.SkyGradient_UsesDarkAtBottom_LightAtTop" time elapsed: 00:00:00
+----------------------------------------------------------
+
+56/65 Testing: ColorContributionHelpers.ReflectMirrorsAroundNormal
+56/65 Test: ColorContributionHelpers.ReflectMirrorsAroundNormal
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=ColorContributionHelpers.ReflectMirrorsAroundNormal" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"ColorContributionHelpers.ReflectMirrorsAroundNormal" start time: Nov 22 17:49 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = ColorContributionHelpers.ReflectMirrorsAroundNormal
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ColorContributionHelpers
+[ RUN      ] ColorContributionHelpers.ReflectMirrorsAroundNormal
+[       OK ] ColorContributionHelpers.ReflectMirrorsAroundNormal (0 ms)
+[----------] 1 test from ColorContributionHelpers (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.86 sec
+----------------------------------------------------------
+Test Passed.
+"ColorContributionHelpers.ReflectMirrorsAroundNormal" end time: Nov 22 17:49 UTC
+"ColorContributionHelpers.ReflectMirrorsAroundNormal" time elapsed: 00:00:00
+----------------------------------------------------------
+
+57/65 Testing: ColorContributionHelpers.RefractSnellLawEdgeCases
+57/65 Test: ColorContributionHelpers.RefractSnellLawEdgeCases
+Command: "/workspace/build/utcommon/utcommon" "--gtest_filter=ColorContributionHelpers.RefractSnellLawEdgeCases" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utcommon
+"ColorContributionHelpers.RefractSnellLawEdgeCases" start time: Nov 22 17:49 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = ColorContributionHelpers.RefractSnellLawEdgeCases
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ColorContributionHelpers
+[ RUN      ] ColorContributionHelpers.RefractSnellLawEdgeCases
+[       OK ] ColorContributionHelpers.RefractSnellLawEdgeCases (0 ms)
+[----------] 1 test from ColorContributionHelpers (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.76 sec
+----------------------------------------------------------
+Test Passed.
+"ColorContributionHelpers.RefractSnellLawEdgeCases" end time: Nov 22 17:49 UTC
+"ColorContributionHelpers.RefractSnellLawEdgeCases" time elapsed: 00:00:00
+----------------------------------------------------------
+
+58/65 Testing: RenderAosTest.PrintsUsageOnInvalidArgCount_1
+58/65 Test: RenderAosTest.PrintsUsageOnInvalidArgCount_1
+Command: "/workspace/build/utaos/utaos" "--gtest_filter=RenderAosTest.PrintsUsageOnInvalidArgCount_1" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utaos
+"RenderAosTest.PrintsUsageOnInvalidArgCount_1" start time: Nov 22 17:49 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = RenderAosTest.PrintsUsageOnInvalidArgCount_1
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RenderAosTest
+[ RUN      ] RenderAosTest.PrintsUsageOnInvalidArgCount_1
+[       OK ] RenderAosTest.PrintsUsageOnInvalidArgCount_1 (0 ms)
+[----------] 1 test from RenderAosTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.08 sec
+----------------------------------------------------------
+Test Passed.
+"RenderAosTest.PrintsUsageOnInvalidArgCount_1" end time: Nov 22 17:49 UTC
+"RenderAosTest.PrintsUsageOnInvalidArgCount_1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+59/65 Testing: RenderAosTest.PrintsUsageOnInvalidArgCount_2
+59/65 Test: RenderAosTest.PrintsUsageOnInvalidArgCount_2
+Command: "/workspace/build/utaos/utaos" "--gtest_filter=RenderAosTest.PrintsUsageOnInvalidArgCount_2" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utaos
+"RenderAosTest.PrintsUsageOnInvalidArgCount_2" start time: Nov 22 17:49 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = RenderAosTest.PrintsUsageOnInvalidArgCount_2
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RenderAosTest
+[ RUN      ] RenderAosTest.PrintsUsageOnInvalidArgCount_2
+[       OK ] RenderAosTest.PrintsUsageOnInvalidArgCount_2 (0 ms)
+[----------] 1 test from RenderAosTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.09 sec
+----------------------------------------------------------
+Test Passed.
+"RenderAosTest.PrintsUsageOnInvalidArgCount_2" end time: Nov 22 17:49 UTC
+"RenderAosTest.PrintsUsageOnInvalidArgCount_2" time elapsed: 00:00:00
+----------------------------------------------------------
+
+60/65 Testing: RenderAosTest.PrintsUsageOnInvalidArgCount_5
+60/65 Test: RenderAosTest.PrintsUsageOnInvalidArgCount_5
+Command: "/workspace/build/utaos/utaos" "--gtest_filter=RenderAosTest.PrintsUsageOnInvalidArgCount_5" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utaos
+"RenderAosTest.PrintsUsageOnInvalidArgCount_5" start time: Nov 22 17:49 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = RenderAosTest.PrintsUsageOnInvalidArgCount_5
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RenderAosTest
+[ RUN      ] RenderAosTest.PrintsUsageOnInvalidArgCount_5
+[       OK ] RenderAosTest.PrintsUsageOnInvalidArgCount_5 (0 ms)
+[----------] 1 test from RenderAosTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.08 sec
+----------------------------------------------------------
+Test Passed.
+"RenderAosTest.PrintsUsageOnInvalidArgCount_5" end time: Nov 22 17:49 UTC
+"RenderAosTest.PrintsUsageOnInvalidArgCount_5" time elapsed: 00:00:00
+----------------------------------------------------------
+
+61/65 Testing: RenderAosTest.ReportsConfigReadErrorWhenPathsAreUnusable
+61/65 Test: RenderAosTest.ReportsConfigReadErrorWhenPathsAreUnusable
+Command: "/workspace/build/utaos/utaos" "--gtest_filter=RenderAosTest.ReportsConfigReadErrorWhenPathsAreUnusable" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utaos
+"RenderAosTest.ReportsConfigReadErrorWhenPathsAreUnusable" start time: Nov 22 17:49 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = RenderAosTest.ReportsConfigReadErrorWhenPathsAreUnusable
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RenderAosTest
+[ RUN      ] RenderAosTest.ReportsConfigReadErrorWhenPathsAreUnusable
+[       OK ] RenderAosTest.ReportsConfigReadErrorWhenPathsAreUnusable (1 ms)
+[----------] 1 test from RenderAosTest (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.07 sec
+----------------------------------------------------------
+Test Passed.
+"RenderAosTest.ReportsConfigReadErrorWhenPathsAreUnusable" end time: Nov 22 17:49 UTC
+"RenderAosTest.ReportsConfigReadErrorWhenPathsAreUnusable" time elapsed: 00:00:00
+----------------------------------------------------------
+
+62/65 Testing: RenderSOATest.PrintsUsageOnInvalidArgCount_1
+62/65 Test: RenderSOATest.PrintsUsageOnInvalidArgCount_1
+Command: "/workspace/build/utsoa/utsoa" "--gtest_filter=RenderSOATest.PrintsUsageOnInvalidArgCount_1" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utsoa
+"RenderSOATest.PrintsUsageOnInvalidArgCount_1" start time: Nov 22 17:49 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = RenderSOATest.PrintsUsageOnInvalidArgCount_1
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RenderSOATest
+[ RUN      ] RenderSOATest.PrintsUsageOnInvalidArgCount_1
+[       OK ] RenderSOATest.PrintsUsageOnInvalidArgCount_1 (0 ms)
+[----------] 1 test from RenderSOATest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.08 sec
+----------------------------------------------------------
+Test Passed.
+"RenderSOATest.PrintsUsageOnInvalidArgCount_1" end time: Nov 22 17:49 UTC
+"RenderSOATest.PrintsUsageOnInvalidArgCount_1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+63/65 Testing: RenderSOATest.PrintsUsageOnInvalidArgCount_2
+63/65 Test: RenderSOATest.PrintsUsageOnInvalidArgCount_2
+Command: "/workspace/build/utsoa/utsoa" "--gtest_filter=RenderSOATest.PrintsUsageOnInvalidArgCount_2" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utsoa
+"RenderSOATest.PrintsUsageOnInvalidArgCount_2" start time: Nov 22 17:49 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = RenderSOATest.PrintsUsageOnInvalidArgCount_2
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RenderSOATest
+[ RUN      ] RenderSOATest.PrintsUsageOnInvalidArgCount_2
+[       OK ] RenderSOATest.PrintsUsageOnInvalidArgCount_2 (0 ms)
+[----------] 1 test from RenderSOATest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"RenderSOATest.PrintsUsageOnInvalidArgCount_2" end time: Nov 22 17:49 UTC
+"RenderSOATest.PrintsUsageOnInvalidArgCount_2" time elapsed: 00:00:00
+----------------------------------------------------------
+
+64/65 Testing: RenderSOATest.PrintsUsageOnInvalidArgCount_5
+64/65 Test: RenderSOATest.PrintsUsageOnInvalidArgCount_5
+Command: "/workspace/build/utsoa/utsoa" "--gtest_filter=RenderSOATest.PrintsUsageOnInvalidArgCount_5" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utsoa
+"RenderSOATest.PrintsUsageOnInvalidArgCount_5" start time: Nov 22 17:49 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = RenderSOATest.PrintsUsageOnInvalidArgCount_5
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RenderSOATest
+[ RUN      ] RenderSOATest.PrintsUsageOnInvalidArgCount_5
+[       OK ] RenderSOATest.PrintsUsageOnInvalidArgCount_5 (0 ms)
+[----------] 1 test from RenderSOATest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.10 sec
+----------------------------------------------------------
+Test Passed.
+"RenderSOATest.PrintsUsageOnInvalidArgCount_5" end time: Nov 22 17:49 UTC
+"RenderSOATest.PrintsUsageOnInvalidArgCount_5" time elapsed: 00:00:00
+----------------------------------------------------------
+
+65/65 Testing: RenderSOATest.ReportsConfigReadErrorWhenPathsAreUnusable
+65/65 Test: RenderSOATest.ReportsConfigReadErrorWhenPathsAreUnusable
+Command: "/workspace/build/utsoa/utsoa" "--gtest_filter=RenderSOATest.ReportsConfigReadErrorWhenPathsAreUnusable" "--gtest_also_run_disabled_tests"
+Directory: /workspace/build/utsoa
+"RenderSOATest.ReportsConfigReadErrorWhenPathsAreUnusable" start time: Nov 22 17:49 UTC
+Output:
+----------------------------------------------------------
+Running main() from /workspace/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = RenderSOATest.ReportsConfigReadErrorWhenPathsAreUnusable
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RenderSOATest
+[ RUN      ] RenderSOATest.ReportsConfigReadErrorWhenPathsAreUnusable
+[       OK ] RenderSOATest.ReportsConfigReadErrorWhenPathsAreUnusable (0 ms)
+[----------] 1 test from RenderSOATest (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.09 sec
+----------------------------------------------------------
+Test Passed.
+"RenderSOATest.ReportsConfigReadErrorWhenPathsAreUnusable" end time: Nov 22 17:49 UTC
+"RenderSOATest.ReportsConfigReadErrorWhenPathsAreUnusable" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Nov 22 17:49 UTC

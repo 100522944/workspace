@@ -1,0 +1,2 @@
+/usr/bin/ar qc libcommon.a CMakeFiles/common.dir/src/viewpoint.cpp.o CMakeFiles/common.dir/src/scene_descriptor_read.cpp.o CMakeFiles/common.dir/src/render_image.cpp.o CMakeFiles/common.dir/src/image_generation_read.cpp.o CMakeFiles/common.dir/src/material.cpp.o CMakeFiles/common.dir/src/color_contribution.cpp.o CMakeFiles/common.dir/src/cylinder.cpp.o CMakeFiles/common.dir/src/sphere.cpp.o CMakeFiles/common.dir/src/ray_intersection.cpp.o
+/usr/bin/ranlib libcommon.a

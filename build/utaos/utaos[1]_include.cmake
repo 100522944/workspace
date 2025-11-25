@@ -1,0 +1,5 @@
+if(EXISTS "/workspace/build/utaos/utaos[1]_tests.cmake")
+  include("/workspace/build/utaos/utaos[1]_tests.cmake")
+else()
+  add_test(utaos_NOT_BUILT utaos_NOT_BUILT)
+endif()

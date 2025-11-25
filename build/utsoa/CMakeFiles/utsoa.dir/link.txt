@@ -1,0 +1,1 @@
+/usr/bin/c++ --coverage -Wl,--dependency-file=CMakeFiles/utsoa.dir/link.d CMakeFiles/utsoa.dir/__/soa/src/render_soa_core.cpp.o CMakeFiles/utsoa.dir/test_soa.cpp.o -o utsoa  ../common/libcommon.a ../lib/libgtest_main.a ../lib/libgtest.a
