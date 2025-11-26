@@ -8,7 +8,7 @@ namespace render {
 
   class Ray {
   public:
-    Ray(Vector const & origin, Vector const & direction) : O(origin), D(direction.normalize()) { }
+    Ray(Vector const & origin, Vector const & direction) : O(origin), D(direction) { }
 
     [[nodiscard]] Vector const & origin() const noexcept { return O; }
 
