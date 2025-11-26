@@ -4,7 +4,7 @@
 #include "../include/ray_intersection.hpp"
 #include "../include/scene_descriptor_read.hpp"
 #include "../include/vector.hpp"
-// include <algorithm>
+// #include <algorithm>
 #include <cmath>
 #include <random>
 
@@ -33,29 +33,28 @@ namespace render {
       return {dist(rng), dist(rng), dist(rng)};
     }
 
-    // Matte handler
+    // --- 3.5.1 MATTE HANDLER ---
     Vector handle_matte_material(Material const & mat, Intersection const & hit,
                                  SceneData const & scene, int depth) {
+      // CAMBIO: Usamos render::rng() (tu función libre)
       Vector const random_vec = random_vector_range(render::rng(), -1.0, 1.0);
       Vector scatter_dir      = hit.normal + random_vec;
 
-      // Check if too small
+      // Check if too small [cite: 556]
       if (fabs(scatter_dir.get_x()) < 1e-8 and
           fabs(scatter_dir.get_y()) < 1e-8 and
           fabs(scatter_dir.get_z()) < 1e-8)
       {
         scatter_dir = hit.normal;
-      } else {
-        scatter_dir = scatter_dir.normalize();
       }
 
-      Vector const origin_offset = hit.point + (hit.normal * 1e-3);
-      Ray const scattered(origin_offset, scatter_dir);
+      // Vector const origin_offset = hit.point + (hit.normal * 1e-3);
+      Ray const scattered(hit.point, scatter_dir);
 
       return mat.get_reflectance().componentwise_mult(ray_color(scattered, scene, depth - 1));
     }
 
-    // Metal handler
+    // --- 3.5.2 METAL HANDLER (ESTRICTO PDF) ---
     Vector handle_metal_material(Intersection const & hit, SceneData const & scene, int depth,
                                  Ray const & ray) {
       Material const & mat = hit.material;
@@ -64,8 +63,12 @@ namespace render {
       Vector const d_n  = hit.normal;
       Vector const d_r1 = reflect(d_o, d_n);
 
+      // CAMBIO 1: Usamos la difusión completa (2.0) sin std::min.
+      // Esto provoca la absorción (color oscuro) que se ve en la referencia.
       double const Phi = mat.get_diffusion().get_x();
 
+      // CAMBIO 2: Sin bucles. Un solo intento.
+      // CAMBIO 3: Usamos render::rng().
       Vector const phi = random_vector_range(render::rng(), -Phi, Phi);
 
       Vector const d_r = (d_r1.normalize() + phi).normalize();
@@ -73,39 +76,31 @@ namespace render {
       Vector const origin_offset = hit.point + (hit.normal * 1e-3);
       Ray const scattered(origin_offset, d_r);
 
-      if (scattered.direction().dot(hit.normal) > 0.0) {
-        return mat.get_reflectance().componentwise_mult(ray_color(scattered, scene, depth - 1));
-      }
-      return {0.0, 0.0, 0.0};
+      return mat.get_reflectance().componentwise_mult(ray_color(scattered, scene, depth - 1));
     }
 
-    // Refractive handler
+    // --- 3.5.3 REFRACTIVE HANDLER ---
+    // ASÍ DE CORTO QUEDARÍA CON LA NUEVA FUNCIÓN
     Vector handle_refractive_material(Intersection const & hit, SceneData const & scene, int depth,
                                       Ray const & ray) {
       Material const & mat = hit.material;
-      Vector const d_o_hat = ray.direction().normalize();
+      Vector const d_o     = ray.direction().normalize();
       Vector const d_n     = hit.normal;
 
-      double const cos_theta = fmin((d_o_hat * -1.0).dot(d_n), 1.0);
-      double const sin_theta = sqrt(1.0 - cos_theta * cos_theta);
-
+      // Calculamos el ratio igual que antes
       double const rho_prime =
           hit.front_face ? (1.0 / mat.get_refraction_index()) : mat.get_refraction_index();
 
-      Vector d_r;
-      if (rho_prime * sin_theta > 1.0) {
-        d_r = reflect(d_o_hat, d_n);
-      } else {
-        Vector const u        = (d_o_hat + d_n * cos_theta) * rho_prime;
-        double const mag_u_sq = u.dot(u);
-        Vector const v        = d_n * (-sqrt(fabs(1.0 - mag_u_sq)));
-        d_r                   = u + v;
-      }
+      // ¡LA NUEVA FUNCIÓN HACE TODO EL TRABAJO SUCIO!
+      // Decide ella sola si refleja (TIR) o refracta.
+      Vector const d_r = refract(d_o, d_n, rho_prime);
 
-      Vector const origin_offset = hit.point + (d_r.normalize() * 1);
+      // El offset sigue siendo necesario (el de 0.05 que calculamos antes)
+      double const offset_scale  = hit.front_face ? 1e-4 : 0.05;
+      Vector const origin_offset = hit.point + (d_r.normalize() * offset_scale);
+
       Ray const scattered(origin_offset, d_r.normalize());
 
-      // Reflectance is always (1,1,1)
       return Vector(1.0, 1.0, 1.0).componentwise_mult(ray_color(scattered, scene, depth - 1));
     }
 
@@ -121,27 +116,36 @@ namespace render {
 
   }  // namespace
 
-  // color contribution of a ray
+  // --- 3.3 COLOR CONTRIBUTION OF A RAY ---
+  // Refactorizado para ser conciso y delegar en funciones auxiliares
   Vector ray_color(Ray const & ray, SceneData const & scene, int depth) {
     if (depth <= 0) {
       return {0.0, 0.0, 0.0};
     }
 
-    Intersection hit;
-    if (intersect_scene(ray, scene, hit)) {
-      switch (hit.material.get_type()) {
-        case MaterialType::Matte:      return handle_matte_material(hit.material, hit, scene, depth);
-        case MaterialType::Metal:      return handle_metal_material(hit, scene, depth, ray);
-        case MaterialType::Refractive: return handle_refractive_material(hit, scene, depth, ray);
-        default:                       return {0.0, 0.0, 0.0};
-      }
-    }
-
-    // background color
     Vector const unit_d_r = ray.direction().normalize();
     double const m        = (unit_d_r.get_y() + 1.0) / 2.0;
 
-    return create_color_white(scene) * (1.0 - m) + create_color_black(scene) * m;
+    // Calculamos el color del cielo (default)
+    Vector const def = create_color_white(scene) * (1.0 - m) + create_color_black(scene) * m;
+
+    Intersection hit;
+
+    // 1. SI CHOCAMOS CON ALGO:
+    if (intersect_scene(ray, scene, hit)) {
+      switch (hit.material.get_type()) {
+        case MaterialType::Matte: return handle_matte_material(hit.material, hit, scene, depth);
+        case MaterialType::Metal: return handle_metal_material(hit, scene, depth, ray);
+        case MaterialType::Refractive:
+          return handle_refractive_material(hit, scene, depth, ray);
+          // Material desconocido = Negro (o rosa error)
+      }
+    }
+
+    // 2. SI NO CHOCAMOS CON NADA (o si hit es inválido):
+    // Devolvemos el cielo.
+    // En tu código anterior devolvías {0,0,0}, lo que pintaba el fondo de negro.
+    return def;
   }
 
 }  // namespace render
