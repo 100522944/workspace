@@ -5,22 +5,19 @@
 #include "../include/material.hpp"               // Material, MaterialProperties, MaterialType
 #include "../include/sphere.hpp"                 // Sphere
 #include "../include/vector.hpp"                 // Vector
-// #include <algorithm>
-#include <cctype>     // std::isspace
-#include <fstream>    // std::ifstream
-#include <iostream>   // std::cerr
-#include <sstream>    // std::istringstream
-#include <stdexcept>  // std::runtime_error
-#include <string>     // std::string
+#include <cctype>                                // std::isspace
+#include <fstream>                               // std::ifstream
+#include <iostream>                              // std::cerr
+#include <sstream>                               // std::istringstream
+#include <stdexcept>                             // std::runtime_error
+#include <string>                                // std::string
 #include <unordered_map>
 
 namespace render {
 
   namespace {
 
-    // -------------------------------------------------------------------------
     // Helper: Trim whitespace from both ends
-    // -------------------------------------------------------------------------
     inline std::string trim(std::string const & s) {
       auto const start = s.find_first_not_of(" \t");
       if (start == std::string::npos) {
@@ -30,18 +27,14 @@ namespace render {
       return s.substr(start, end - start + 1);
     }
 
-    // -------------------------------------------------------------------------
     // Helper: Check if a line is empty or whitespace only
-    // -------------------------------------------------------------------------
     inline bool is_blank(std::string const & line) {
       return rng_all_of(line, is_space_char);
     }
 
     namespace detail {
 
-      // --------------------------------------------------------------------
       // Parse a Material line
-      // --------------------------------------------------------------------
 
       Material parse_material(std::istringstream & iss, std::string const & label,
                               std::string const & line) {
@@ -84,9 +77,7 @@ namespace render {
         return Material(props);
       }
 
-      // --------------------------------------------------------------------
       // Parse a Sphere line
-      // --------------------------------------------------------------------
       Sphere parse_sphere(std::istringstream & iss, SceneData const & scene,
                           std::string const & line) {
         double cx = 0.0, cy = 0.0, cz = 0.0, radius = 0.0;
@@ -118,9 +109,7 @@ namespace render {
         return {center, radius, mat};
       }
 
-      // --------------------------------------------------------------------
       // Parse a Cylinder line
-      // --------------------------------------------------------------------
       Cylinder parse_cylinder(std::istringstream & iss, SceneData const & scene,
                               std::string const & line) {
         double cx = 0.0, cy = 0.0, cz = 0.0, radius = 0.0;

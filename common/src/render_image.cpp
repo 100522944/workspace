@@ -15,9 +15,7 @@
 using namespace std;
 
 namespace render {
-  namespace {  // --- Inicio del namespace anónimo ---
-
-    // ... (Todo tu código auxiliar va aquí: clamp, write_ppm, SoaBuffers, etc.) ...
+  namespace {
 
     // Clamp color components to [0, 1]
     double clamp(double x, double min_val = 0.0, double max_val = 1.0) {
@@ -108,6 +106,7 @@ namespace render {
       cerr << "\nRendering complete (SOA).\n";
     }
 
+    // Write SOA buffers to PPM file
     void write_ppm_soa(SoaBuffers const & buf, SoaConfig const & cfg) {
       ofstream file(cfg.output_file);
       if (!file) {
@@ -133,7 +132,7 @@ namespace render {
 
   }  // namespace
 
-  // --- 3. DEFINICIONES PÚBLICAS ---
+  // public definitions
 
   void render_image_soa(SceneData const & scene, RenderConfiguration const & config,
                         Viewpoint const & camera, string const & output_file) {
@@ -148,7 +147,7 @@ namespace render {
     write_ppm_soa(buf, cfg);
   }
 
-  // Main rendering loop (Section 3.6)
+  // Main rendering loop
   void render_image_aos(SceneData const & scene, RenderConfiguration const & config,
                         Viewpoint const & camera, string const & output_filename) {
     int const width             = config.image_width;

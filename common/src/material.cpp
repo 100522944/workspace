@@ -9,9 +9,9 @@
 namespace render {
 
   std::mt19937_64 & rng() {
-    // VARIABLE ESTÁTICA LOCAL
-    // Se inicializa UNA sola vez con la semilla 13 (requisito PDF [cite: 176])
-    // Todos los materiales que llamen a esta función recibirán ESTA misma instancia.
+    // static local variable
+    // we initialize it once with the seed 13
+    // all materials that call this function will share the same generator
     static std::mt19937_64 shared_generator(13);
 
     return shared_generator;

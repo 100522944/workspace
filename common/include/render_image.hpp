@@ -1,9 +1,7 @@
 #ifndef RENDER_RENDER_IMAGE_HPP
 #define RENDER_RENDER_IMAGE_HPP
 
-// #include "color_contribution.hpp"
 #include "scene_descriptor_read.hpp"
-// #include "vector.hpp"
 #include "viewpoint.hpp"
 #include <string>
 

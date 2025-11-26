@@ -26,9 +26,6 @@ namespace render {
   // returns t ≥ 0 if there is intersection, -1 if there is no intersection.
   double evaluate_discriminant_Sphere(Ray const & ray, Sphere const & sphere);
 
-  // Calculate the direction vector's orientation of the ray with respect of the normal in the point
-  // QUITADO Vector orientation(Vector const & dr, Vector const & dn);
-
   //  Calculate the ray intersection with the lateral surface of the cylinder. Value of t >0 if
   //  there is an intersection;-1 if there is no intersection
   double cylinder_lateral_intersection(Ray const & ray, Cylinder const & cylinder);

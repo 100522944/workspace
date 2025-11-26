@@ -6,9 +6,6 @@
 #include "vector.hpp"
 #include <random>
 
-// #include "ray_intersection.hpp"
-// #include "material.hpp"
-
 namespace render {
 
   // Computes the color contribution of a ray when intersecting with the scene.

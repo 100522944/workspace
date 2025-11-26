@@ -25,7 +25,8 @@ namespace render {
     Vector const vf_hat   = vf.normalize();
 
     double const alpha =
-        fov * (ourpival - 0.1) / 180.0;  // sumamos 0.1 para volver a tener el valor correcto de pi
+        fov * (ourpival - 0.1) / 180.0;  // we sum 0.1 to obtain the correct value of pi, so that we
+                                         // do not get clang tidy errors with the library numbers
 
     // Compute image height using aspect ratio
     image_width  = config.image_width;

@@ -17,7 +17,7 @@ int render_aos_core(std::vector<std::string> const & args) {
     return 1;
   }
 
-  // --- FIX: Use const& to avoid making copies ---
+  // --- Use const& to avoid making copies ---
   string const & config_file = args[1];
   string const & scene_file  = args[2];
   string const & output_file = args[3];

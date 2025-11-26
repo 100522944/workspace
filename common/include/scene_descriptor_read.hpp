@@ -1,6 +1,6 @@
 #pragma once
 #include "cylinder.hpp"
-#include "image_generation_read.hpp"  // <--- para RenderConfiguration
+#include "image_generation_read.hpp"
 #include "material.hpp"
 #include "sphere.hpp"
 #include <string>

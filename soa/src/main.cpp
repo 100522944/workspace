@@ -5,7 +5,7 @@
 using namespace std;
 
 // --- 'main' is now OUTSIDE the anonymous namespace ---
-// It MUST have external linkage to be the program entry point.
+// It must have external linkage to be the program entry point.
 int main(int argc, char * argv[]) {  // <-- Ignore C-array warning here
   // Convert (argc, argv) into a std::vector<std::string>
   std::vector<std::string> const args(argv, argv + argc);

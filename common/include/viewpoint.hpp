@@ -5,7 +5,6 @@
 #include "ray.hpp"
 #include "vector.hpp"
 #include <cmath>
-// #include <cstdint>
 #include <random>
 
 namespace render {

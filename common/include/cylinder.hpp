@@ -3,7 +3,7 @@
 
 #include "material.hpp"
 #include "vector.hpp"
-// #include <string>
+
 using namespace std;
 
 namespace render {

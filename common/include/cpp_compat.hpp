@@ -10,8 +10,6 @@
  #include <version>
 #endif
 
-// ==================== unordered_map::contains ====================
-// Genera una u otra implementación sin declarar macros-constante.
 #if defined(__cpp_lib_unordered_map_contains) && (__cpp_lib_unordered_map_contains >= 201'811L)
 
 template <class Assoc, class Key>
@@ -28,9 +26,9 @@ template <class Assoc, class Key>
 
 #endif
 
-// ==================== ranges wrappers ====================
-// Dos bloques separados: si hay <ranges>, usamos std::ranges; si no, fallback.
-// No declaramos ninguna macro propia: solo usamos los feature-test estándar.
+// Two separate blocks: if <ranges> is available, we use std::ranges; if not, we fallback.
+// We do not declare any custom macros: we only use standard feature-test macros.
+
 #if __has_include(<ranges>) && defined(__cpp_lib_ranges) && (__cpp_lib_ranges >= 201'911L)
  #include <ranges>
 
@@ -46,7 +44,7 @@ template <class R, class Pred> [[nodiscard]] inline bool rng_none_of(R && r, Pre
   return std::ranges::none_of(std::forward<R>(r), std::forward<Pred>(p));
 }
 
-#else  // sin <ranges>
+#else  // without <ranges>
 
 template <class R, class Pred> [[nodiscard]] inline bool rng_all_of(R && r, Pred && p) {
   auto && rr = std::forward<R>(r);
@@ -65,7 +63,6 @@ template <class R, class Pred> [[nodiscard]] inline bool rng_none_of(R && r, Pre
 
 #endif  // ranges
 
-// ==================== helpers ====================
 [[nodiscard]] inline bool is_space_char(char c) noexcept {
   return std::isspace(static_cast<unsigned char>(c)) != 0;
 }
