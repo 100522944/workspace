@@ -156,11 +156,13 @@ namespace render {
     return t;
   }
 
+  // MPDIFICADO PARA PROBAR
   Vector normal_cylinder(Vector const & point, Cylinder const & cylinder) {
     Vector const a_hat = cylinder.get_axis().normalize();  // Unit vector along the cylinder axis
     Vector const v     = point - cylinder.get_center();    // Vector from cylinder center to point
     Vector const n     = v - (v.dot(a_hat)) * a_hat;       // Perpendicular component to the axis
-    return n.normalize();                                  // Normalized normal vector
+    return n;
+    // return n.normalize();                                  // Normalized normal vector
   }
 
   namespace {
