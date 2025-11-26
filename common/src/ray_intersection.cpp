@@ -71,8 +71,12 @@ namespace render {
       Vector const dr_perp = ray.direction() - (ray.direction().dot(a_hat)) * a_hat;
       Vector const rc_perp = rc - (rc.dot(a_hat)) * a_hat;
       double const a       = dr_perp.dot(dr_perp);
-      double const b       = 2.0 * rc_perp.dot(dr_perp);
-      double const c       = rc_perp.dot(rc_perp) - cylinder.get_radius() * cylinder.get_radius();
+      // Si el rayo es paralelo al eje, 'a' es 0. No hay intersección lateral posible.
+      if (fabs(a) < 1e-8) {
+        return -1.0;
+      }
+      double const b = 2.0 * rc_perp.dot(dr_perp);
+      double const c = rc_perp.dot(rc_perp) - cylinder.get_radius() * cylinder.get_radius();
       double const discriminant = b * b - 4.0 * a * c;
       if (discriminant < 0.0) {
         return -1.0;
@@ -80,7 +84,6 @@ namespace render {
       double const sqrt_disc = sqrt(discriminant);
       double const t1        = (-b - sqrt_disc) / (2.0 * a);
       double const t2        = (-b + sqrt_disc) / (2.0 * a);
-
       double const h_half    = cylinder.get_axis().magnitude() / 2.0;
       double const tolerance = 1e-3;  // Según PDF 3.4
       auto is_valid          = [&](double t) {
@@ -92,7 +95,6 @@ namespace render {
         return fabs(dist) <= h_half;
       };
       if (is_valid(t1)) {
-        // Pequeña optimización: si t2 también es válido y menor (raro pero posible numéricamente)
         if (is_valid(t2) and t2 < t1) {
           return t2;
         }
@@ -127,28 +129,40 @@ namespace render {
   // Calculates the intersection of the ray with a base of the cylinder. upper true for the upper
   // base, false for the lower base. Value of t > 0 if there is an intersection; -1.0 if there is no
   // intersection
+  // Calculates the intersection of the ray with a base of the cylinder.
   double cylinder_base_intersection(Ray const & ray, Cylinder const & cylinder, bool upper) {
-    Vector const a_hat  = cylinder.get_axis().normalize();  // Unit vector along the cylinder axis
-    double const h_half = cylinder.get_axis().magnitude() / 2.0;  // Half height of the cylinder
-    Vector const P =
-        cylinder.get_center() + (upper ? +1.0 : -1.0) * h_half * a_hat;  // Center of the base
-    Vector const n = (upper ? a_hat : (a_hat * -1.0));  // Normal vector of the base
+    Vector const a_hat  = cylinder.get_axis().normalize();
+    double const h_half = cylinder.get_axis().magnitude() / 2.0;
 
-    double const denom = ray.direction().dot(n);  // Denominator for intersection calculation
-    // Check if the ray is parallel to the base plane
+    // P = Centro de la tapa
+    Vector const P = cylinder.get_center() + (upper ? 1.0 : -1.0) * h_half * a_hat;
+    Vector const n = (upper ? a_hat : a_hat * -1.0);
+
+    double const denom = ray.direction().dot(n);
+
     if (fabs(denom) < 1e-8) {
       return -1.0;
     }
-    // Calculate intersection distance t from ray origin to base plane
+
     double const t = (P - ray.origin()).dot(n) / denom;
+
+    // Tolerancia del PDF (NO LA TOCAMOS)
     if (t < 1e-3) {
       return -1.0;
     }
-    // Calculate intersection point I and check if it's within the base radius
-    Vector const I = ray.origin() + ray.direction() * t;
-    if ((I - P).magnitude() > cylinder.get_radius()) {
+
+    Vector const I        = (ray.origin() + ray.direction() * t);
+    Vector const v_radius = I - P;
+
+    // Usamos 2e-3 para asegurar que coincide con el offset del rayo y sella el borde
+    double const expanded_radius = cylinder.get_radius();
+    double const r_sq            = expanded_radius * expanded_radius;
+
+    // Si la distancia al cuadrado es mayor que el radio EXPANDIDO al cuadrado
+    if (v_radius.dot(v_radius) > r_sq) {
       return -1.0;
     }
+
     return t;
   }
 
