@@ -4,6 +4,7 @@
 #include "../include/ray_intersection.hpp"
 #include "../include/scene_descriptor_read.hpp"
 #include "../include/vector.hpp"
+#include <algorithm>
 #include <cmath>
 #include <random>
 
@@ -73,37 +74,54 @@ namespace render {
       return mat.get_reflectance().componentwise_mult(ray_color(scattered, scene, depth - 1));
     }
 
+    Vector create_color_white(SceneData const & scene) {
+      return {scene.config.background_light_color[0], scene.config.background_light_color[1],
+              scene.config.background_light_color[2]};
+    }
+
     // refractive handler
     Vector handle_refractive_material(Intersection const & hit, SceneData const & scene, int depth,
                                       Ray const & ray) {
       Material const & mat = hit.material;
       Vector const d_o     = ray.direction().normalize();
       Vector const d_n     = hit.normal;
-
-      // calculate ratio as before
       double const rho_prime =
           hit.front_face ? (1.0 / mat.get_refraction_index()) : mat.get_refraction_index();
-
       // this function decides if it reflects or refracts
-      Vector const d_r = refract(d_o, d_n, rho_prime);
-
+      // Vector const d_r = refract(d_o, d_n, rho_prime);
       // offset is still necessary
-      double const offset_scale  = hit.front_face ? 1e-4 : 0.05;
-      Vector const origin_offset = hit.point + (d_r.normalize() * offset_scale);
+      // double const offset_scale  = hit.front_face ? 1e-4 : 0.05;
+      // Vector const origin_offset = hit.point + (d_r.normalize() * offset_scale);
+      // Ray const scattered(origin_offset, d_r.normalize());
+      // return Vector(1.0, 1.0, 1.0).componentwise_mult(ray_color(scattered, scene, depth - 1));
+      // CAMBIOS DE PRUEBA
+      // return Vector(1.0, 1.0, 1.0).componentwise_mult(ray_color(scattered, scene, depth - 1));
+      double const cos_theta    = std::fmin((-1 * d_o).dot(d_n), 1.0);
+      double const sin_theta    = std::sqrt(std::max(0.0, 1.0 - cos_theta * cos_theta));
+      bool const cannot_refract = rho_prime * sin_theta > 1.0;
+
+      Vector d_r;
+      if (cannot_refract) {
+        // Reflexión interna total
+        d_r = reflect(d_o, d_n);
+      } else {
+        // Refracción normal usando tu función
+        d_r = refract(d_o, d_n, rho_prime);
+      }
+
+      // Offset pequeño, siempre a lo largo de la normal
+      double const offset        = 1e-4;
+      Vector const origin_offset = hit.point + d_r.normalize() * offset;
 
       Ray const scattered(origin_offset, d_r.normalize());
 
+      // Para refractivos, reflectancia (1,1,1)
       return Vector(1.0, 1.0, 1.0).componentwise_mult(ray_color(scattered, scene, depth - 1));
     }
 
     Vector create_color_black(SceneData const & scene) {
       return {scene.config.background_dark_color[0], scene.config.background_dark_color[1],
               scene.config.background_dark_color[2]};
-    }
-
-    Vector create_color_white(SceneData const & scene) {
-      return {scene.config.background_light_color[0], scene.config.background_light_color[1],
-              scene.config.background_light_color[2]};
     }
 
   }  // namespace

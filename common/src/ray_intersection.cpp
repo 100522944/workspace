@@ -162,7 +162,6 @@ namespace render {
     Vector const v     = point - cylinder.get_center();    // Vector from cylinder center to point
     Vector const n     = v - (v.dot(a_hat)) * a_hat;       // Perpendicular component to the axis
     return n;
-    // return n.normalize();                                  // Normalized normal vector
   }
 
   namespace {
