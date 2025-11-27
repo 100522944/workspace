@@ -93,10 +93,12 @@ namespace render {
             pixel_color += ray_color(ray, scene, cfg.max_depth);
           }
           pixel_color /= static_cast<double>(cfg.samples);
-          pixel_color = {
-            pow(pixel_color.get_x(), 1.0 / cfg.gamma),
-            pow(pixel_color.get_y(), 1.0 / cfg.gamma),
-            pow(pixel_color.get_z(), 1.0 / cfg.gamma),
+          // CAMBIO PARA INTENTAR OPTIMIZAR
+          double const inv_gamma = 1.0 / cfg.gamma;
+          pixel_color            = {
+            pow(pixel_color.get_x(), inv_gamma),
+            pow(pixel_color.get_y(), inv_gamma),
+            pow(pixel_color.get_z(), inv_gamma),
           };
           buf.red[static_cast<size_t>(f)][static_cast<size_t>(c)]   = clamp(pixel_color.get_x());
           buf.green[static_cast<size_t>(f)][static_cast<size_t>(c)] = clamp(pixel_color.get_y());
@@ -174,10 +176,12 @@ namespace render {
         }
         // Average the samples
         pixel_color /= static_cast<double>(samples_per_pixel);
+        // Changes for optimization
+        double const inv_gamma = 1.0 / gamma;
         // Gamma correction (default gamma = 2.2)
         pixel_color =
-            Vector(pow(pixel_color.get_x(), 1.0 / gamma), pow(pixel_color.get_y(), 1.0 / gamma),
-                   pow(pixel_color.get_z(), 1.0 / gamma));
+            Vector(pow(pixel_color.get_x(), inv_gamma), pow(pixel_color.get_y(), inv_gamma),
+                   pow(pixel_color.get_z(), inv_gamma));
 
         // Clamp and store
         pixels[static_cast<size_t>(f)][static_cast<size_t>(c)] = Vector(
