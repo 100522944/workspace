@@ -87,15 +87,6 @@ namespace render {
       Vector const d_n     = hit.normal;
       double const rho_prime =
           hit.front_face ? (1.0 / mat.get_refraction_index()) : mat.get_refraction_index();
-      // this function decides if it reflects or refracts
-      // Vector const d_r = refract(d_o, d_n, rho_prime);
-      // offset is still necessary
-      // double const offset_scale  = hit.front_face ? 1e-4 : 0.05;
-      // Vector const origin_offset = hit.point + (d_r.normalize() * offset_scale);
-      // Ray const scattered(origin_offset, d_r.normalize());
-      // return Vector(1.0, 1.0, 1.0).componentwise_mult(ray_color(scattered, scene, depth - 1));
-      // CAMBIOS DE PRUEBA
-      // return Vector(1.0, 1.0, 1.0).componentwise_mult(ray_color(scattered, scene, depth - 1));
       double const cos_theta    = std::fmin((-1 * d_o).dot(d_n), 1.0);
       double const sin_theta    = std::sqrt(std::max(0.0, 1.0 - cos_theta * cos_theta));
       bool const cannot_refract = rho_prime * sin_theta > 1.0;
