@@ -28,12 +28,22 @@ namespace render {
       return x;
     }
 
+    inline std::size_t idx(int width, int f, int c) {
+      return static_cast<std::size_t>(f) * static_cast<std::size_t>(width) +
+             static_cast<std::size_t>(c);
+    }
+
+    inline std::size_t pixel_index(int width, int f, int c) {
+      return static_cast<std::size_t>(f) * static_cast<std::size_t>(width) +
+             static_cast<std::size_t>(c);
+    }
+
     inline Vector & pixel_at(std::vector<Vector> & img, int width, int f, int c) {
-      return img[static_cast<size_t>(f) * width + c];
+      return img[pixel_index(width, f, c)];
     }
 
     inline Vector const & pixel_at(std::vector<Vector> const & img, int width, int f, int c) {
-      return img[static_cast<size_t>(f) * width + c];
+      return img[pixel_index(width, f, c)];
     }
 
     // Write the final image to a PPM file, only for aos
@@ -65,9 +75,9 @@ namespace render {
 
     // SOA rendering loop
     struct SoaBuffers {
-      vector<vector<double>> red;
-      vector<vector<double>> green;
-      vector<vector<double>> blue;
+      std::vector<double> red;
+      std::vector<double> green;
+      std::vector<double> blue;
     };
 
     struct SoaConfig {
@@ -81,17 +91,17 @@ namespace render {
 
     SoaBuffers init_buffers(int width, int height) {
       SoaBuffers buf;
-      buf.red   = vector<vector<double>>(static_cast<size_t>(height),
-                                         vector<double>(static_cast<size_t>(width), 0.0));
-      buf.green = vector<vector<double>>(static_cast<size_t>(height),
-                                         vector<double>(static_cast<size_t>(width), 0.0));
-      buf.blue  = vector<vector<double>>(static_cast<size_t>(height),
-                                         vector<double>(static_cast<size_t>(width), 0.0));
+      size_t const n = static_cast<size_t>(width) * static_cast<size_t>(height);
+      buf.red        = std::vector<double>(n, 0.0);
+      buf.green      = std::vector<double>(n, 0.0);
+      buf.blue       = std::vector<double>(n, 0.0);
       return buf;
     }
 
     void render_pixels(SceneData const & scene, Viewpoint const & camera, SoaConfig const & cfg,
                        SoaBuffers & buf) {
+      // Change to try to optimize
+      double const inv_gamma = 1.0 / cfg.gamma;
       for (int f = 0; f < cfg.height; ++f) {
         cerr << "\rScanline " << f + 1 << "/" << cfg.height << flush;
         for (int c = 0; c < cfg.width; ++c) {
@@ -101,16 +111,15 @@ namespace render {
             pixel_color += ray_color(ray, scene, cfg.max_depth);
           }
           pixel_color /= static_cast<double>(cfg.samples);
-          // Change to try to optimize
-          double const inv_gamma = 1.0 / cfg.gamma;
-          pixel_color            = {
+          pixel_color = {
             pow(pixel_color.get_x(), inv_gamma),
             pow(pixel_color.get_y(), inv_gamma),
             pow(pixel_color.get_z(), inv_gamma),
           };
-          buf.red[static_cast<size_t>(f)][static_cast<size_t>(c)]   = clamp(pixel_color.get_x());
-          buf.green[static_cast<size_t>(f)][static_cast<size_t>(c)] = clamp(pixel_color.get_y());
-          buf.blue[static_cast<size_t>(f)][static_cast<size_t>(c)]  = clamp(pixel_color.get_z());
+          size_t const i = idx(cfg.width, f, c);
+          buf.red[i]     = clamp(pixel_color.get_x());
+          buf.green[i]   = clamp(pixel_color.get_y());
+          buf.blue[i]    = clamp(pixel_color.get_z());
         }
       }
       cerr << "\nRendering complete (SOA).\n";
@@ -126,12 +135,10 @@ namespace render {
       file << "P3\n" << cfg.width << " " << cfg.height << "\n255\n";
       for (int y = cfg.height - 1; y >= 0; --y) {
         for (int x = 0; x < cfg.width; ++x) {
-          int const r =
-              static_cast<int>(255.999 * buf.red[static_cast<size_t>(y)][static_cast<size_t>(x)]);
-          int const g =
-              static_cast<int>(255.999 * buf.green[static_cast<size_t>(y)][static_cast<size_t>(x)]);
-          int const b =
-              static_cast<int>(255.999 * buf.blue[static_cast<size_t>(y)][static_cast<size_t>(x)]);
+          size_t const i = idx(cfg.width, y, x);
+          int const r    = static_cast<int>(255.999 * buf.red[i]);
+          int const g    = static_cast<int>(255.999 * buf.green[i]);
+          int const b    = static_cast<int>(255.999 * buf.blue[i]);
           file << r << " " << g << " " << b << " ";
         }
         file << "\n";
@@ -165,37 +172,29 @@ namespace render {
     int const samples_per_pixel = config.samples_per_pixel;
     int const max_depth         = config.max_depth;
     double const gamma          = config.gamma;
-
-    std::vector<Vector> pixels(static_cast<size_t>(width) * height);
+    double const inv_gamma      = 1.0 / gamma;
+    std::size_t const num_pixels =
+        static_cast<std::size_t>(width) * static_cast<std::size_t>(height);
+    std::vector<Vector> pixels(num_pixels);
     cout << "Rendering " << width << "x" << height << " | Samples: " << samples_per_pixel
          << " | Depth: " << max_depth << '\n';
-
     // Pixel rendering loop
     for (int f = 0; f < height; ++f) {
       cerr << "\rScanline " << f + 1 << "/" << height << flush;
-
       for (int c = 0; c < width; ++c) {
         Vector pixel_color(0.0, 0.0, 0.0);
-        // Multiple samples per pixel (antialiasing)
         for (int s = 0; s < samples_per_pixel; ++s) {
           Ray const ray = camera.generate_ray(f, c);
           pixel_color += ray_color(ray, scene, max_depth);
         }
-        // Average the samples
         pixel_color /= static_cast<double>(samples_per_pixel);
-        // Changes for optimization
-        double const inv_gamma = 1.0 / gamma;
-        // Gamma correction (default gamma = 2.2)
         pixel_color =
             Vector(pow(pixel_color.get_x(), inv_gamma), pow(pixel_color.get_y(), inv_gamma),
                    pow(pixel_color.get_z(), inv_gamma));
-
-        // Clamp and store
         pixel_at(pixels, width, f, c) = Vector(
             clamp(pixel_color.get_x()), clamp(pixel_color.get_y()), clamp(pixel_color.get_z()));
       }
     }
-
     cerr << "\nRendering complete.\n";
     write_ppm(output_filename, pixels, width, height);
   }
