@@ -60,9 +60,9 @@ namespace render {
         for (int x = 0; x < width; ++x) {
           Vector const & c = pixel_at(pixels, width, y, x);
 
-          int const r = static_cast<int>(255.999 * clamp(c.get_x()));
-          int const g = static_cast<int>(255.999 * clamp(c.get_y()));
-          int const b = static_cast<int>(255.999 * clamp(c.get_z()));
+          int const r = static_cast<int>(255 * clamp(c.get_x()));
+          int const g = static_cast<int>(255 * clamp(c.get_y()));
+          int const b = static_cast<int>(255 * clamp(c.get_z()));
 
           file << r << " " << g << " " << b << " ";
         }
@@ -136,9 +136,9 @@ namespace render {
       for (int y = cfg.height - 1; y >= 0; --y) {
         for (int x = 0; x < cfg.width; ++x) {
           size_t const i = idx(cfg.width, y, x);
-          int const r    = static_cast<int>(255.999 * buf.red[i]);
-          int const g    = static_cast<int>(255.999 * buf.green[i]);
-          int const b    = static_cast<int>(255.999 * buf.blue[i]);
+          int const r    = static_cast<int>(255 * buf.red[i]);
+          int const g    = static_cast<int>(255 * buf.green[i]);
+          int const b    = static_cast<int>(255 * buf.blue[i]);
           file << r << " " << g << " " << b << " ";
         }
         file << "\n";
