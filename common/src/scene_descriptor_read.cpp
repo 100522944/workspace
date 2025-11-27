@@ -6,6 +6,7 @@
 #include "../include/sphere.hpp"                 // Sphere
 #include "../include/vector.hpp"                 // Vector
 #include <cctype>                                // std::isspace
+#include <cstdint>                               // std::uint64_t
 #include <fstream>                               // std::ifstream
 #include <iostream>                              // std::cerr
 #include <sstream>                               // std::istringstream
@@ -144,6 +145,44 @@ namespace render {
       }
 
     }  // namespace detail
+
+    // Helper function because tload_scene_from file had 41 lines
+    void handle_scene_line(std::string line, SceneData & scene) {
+      line = trim(line);  // get line
+      if (line.empty() or is_blank(line)) {
+        return;
+      }
+      std::istringstream iss(line);
+      std::string label;
+      iss >> label;  // store the first word to check the label
+
+      if (label == "matte:" or label == "metal:" or label == "refractive:") {  // Material parsing
+        Material const m = detail::parse_material(iss, label, line);
+        auto const & key = m.get_name();  // Use material name as key
+        if (map_contains(scene.materials, key)) {
+          throw std::runtime_error("Error: Duplicate material detected\nLine: \"" + line + "\"");
+        }
+        scene.materials[key] = m;
+        return;
+      }
+
+      if (label == "sphere:") {  // Sphere parsing
+        Sphere const s = detail::parse_sphere(iss, scene, line);
+        scene.spheres.push_back(s);
+        return;
+      }
+
+      if (label == "cylinder:") {  // Cylinder parsing
+        Cylinder const c = detail::parse_cylinder(iss, scene, line);
+        scene.cylinders.push_back(c);
+        return;
+      }
+
+      std::ostringstream oss;  // Unknown entity
+      oss << "Error: Unknown scene entity: " << label << "\nLine: \"" << line << "\"";
+      throw std::runtime_error(oss.str());
+    }
+
   }  // namespace
 
   // Main scene loader
@@ -154,37 +193,12 @@ namespace render {
     }
     SceneData scene;     // initialize a class to store the read data
     scene.config = cfg;  // guarda la configuración en la escena
+
+    rng().seed(static_cast<std::uint64_t>(cfg.material_rng_seed));
+
     std::string line;
     while (std::getline(file, line)) {
-      line = trim(line);  // get line
-      if (line.empty() or is_blank(line)) {
-        continue;
-      }
-      std::istringstream iss(line);
-      std::string label;
-      iss >> label;  // store the first word to check the label
-      if (label == "matte:" or label == "metal:" or label == "refractive:") {  // Material parsing
-        Material const m = detail::parse_material(iss, label, line);
-        auto const & key = m.get_name();  // Use material name as key
-        if (map_contains(scene.materials, key)) {
-          throw std::runtime_error("Error: Duplicate material detected\nLine: \"" + line + "\"");
-        }
-        scene.materials[key] = m;
-        continue;
-      }
-      if (label == "sphere:") {  // Sphere parsing
-        Sphere const s = detail::parse_sphere(iss, scene, line);
-        scene.spheres.push_back(s);
-        continue;
-      }
-      if (label == "cylinder:") {  // Cylinder parsing
-        Cylinder const c = detail::parse_cylinder(iss, scene, line);
-        scene.cylinders.push_back(c);
-        continue;
-      }
-      std::ostringstream oss;  // Unknown entity
-      oss << "Error: Unknown scene entity: " << label << "\nLine: \"" << line << "\"";
-      throw std::runtime_error(oss.str());
+      handle_scene_line(line, scene);
     }
     return scene;
   }

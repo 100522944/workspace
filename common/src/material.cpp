@@ -9,11 +9,8 @@
 namespace render {
 
   std::mt19937_64 & rng() {
-    // static local variable
-    // we initialize it once with the seed 13
-    // all materials that call this function will share the same generator
-    static std::mt19937_64 shared_generator(13);
-
+    // Generador compartido sin seed fija aquí
+    static std::mt19937_64 shared_generator;
     return shared_generator;
   }
 

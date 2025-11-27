@@ -7,9 +7,7 @@
 #include <unordered_map>
 using namespace std;
 
-// -----------------------------------------------------------------------------
-//  Internal helper functions
-// -----------------------------------------------------------------------------
+// Helper functions
 namespace {
 
   bool parse_vec3(istringstream & iss, array<double, 3> & v) {
@@ -126,8 +124,8 @@ namespace {
     if (!(iss >> cfg.material_rng_seed)) {
       return config_error(key, line, "Invalid value for material_rng_seed");
     }
-    if (cfg.material_rng_seed < 0) {
-      return config_error(key, line, "material_rng_seed must be non-negative");
+    if (cfg.material_rng_seed <= 0) {
+      return config_error(key, line, "material_rng_seed must be positive");
     }
     return 0;
   }
@@ -137,8 +135,8 @@ namespace {
     if (!(iss >> cfg.ray_rng_seed)) {
       return config_error(key, line, "Invalid value for ray_rng_seed");
     }
-    if (cfg.ray_rng_seed < 0) {
-      return config_error(key, line, "ray_rng_seed must be non-negative");
+    if (cfg.ray_rng_seed <= 0) {
+      return config_error(key, line, "ray_rng_seed must be positive");
     }
     return 0;
   }
@@ -169,9 +167,7 @@ namespace {
     return 0;
   }
 
-  // ---------------------------------------------------------------------------
   // Dispatcher: handles all keys
-  // ---------------------------------------------------------------------------
   int handle_config_line(string const & key, istringstream & iss, string const & line,
                          RenderConfiguration & cfg) {  // analyze all the labels
     static unordered_map<string, int (*)(istringstream &, RenderConfiguration &, string const &,
@@ -190,8 +186,8 @@ namespace {
       { "background_dark_color", handle_background_dark_color},
       {"background_light_color",
        handle_background_light_color                         }
-    };  // we have created a map, as if we did an if we exceeded by
-                                         // 1 the limit of lines per function by the clang-tidy
+    };  // we have created a map of functions to call for each
+                                         // label
 
     auto it = handlers.find(key);
     if (it != handlers.end()) {  // call the corresponding function for each label
@@ -202,9 +198,7 @@ namespace {
 
 }  // namespace
 
-// -----------------------------------------------------------------------------
 //  Main function
-// -----------------------------------------------------------------------------
 int read_image_parameters(string const & fileName, RenderConfiguration & cfg) {
   ifstream file(fileName);
   if (!file.is_open()) {  // open file and check for errors

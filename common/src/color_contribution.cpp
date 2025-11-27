@@ -27,10 +27,11 @@ namespace render {
 
   namespace {
 
-    // Helper: Generates random vector in a box (Components between min and max)
-    Vector random_vector_range(mt19937_64 & rng, double min_val, double max_val) {
-      std::uniform_real_distribution<double> dist(min_val, max_val);
-      return {dist(rng), dist(rng), dist(rng)};
+    Vector random_vector_range(std::mt19937_64 & rng, double min_val, double max_val) {
+      static std::uniform_real_distribution<double> unit_dist(0.0, 1.0);
+      double const span = max_val - min_val;
+      auto sample       = [&]() { return min_val + unit_dist(rng) * span; };
+      return {sample(), sample(), sample()};
     }
 
     // matte handler
@@ -93,10 +94,10 @@ namespace render {
 
       Vector d_r;
       if (cannot_refract) {
-        // Reflexión interna total
+        // Total internal reflection
         d_r = reflect(d_o, d_n);
       } else {
-        // Refracción normal usando tu función
+        // Refraction
         d_r = refract(d_o, d_n, rho_prime);
       }
 
@@ -118,7 +119,7 @@ namespace render {
   }  // namespace
 
   // color contribution of a ray
-  // refactorizing to be concise and delegate to helper functions
+  // refactorizing to be concise
   Vector ray_color(Ray const & ray, SceneData const & scene, int depth) {
     if (depth <= 0) {
       return {0.0, 0.0, 0.0};
