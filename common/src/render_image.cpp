@@ -28,29 +28,37 @@ namespace render {
       return x;
     }
 
-    // Write the final image to a PPM file
-    void write_ppm(string const & filename, vector<vector<Vector>> const & pixels) {
+    inline Vector & pixel_at(std::vector<Vector> & img, int width, int f, int c) {
+      return img[static_cast<size_t>(f) * width + c];
+    }
+
+    inline Vector const & pixel_at(std::vector<Vector> const & img, int width, int f, int c) {
+      return img[static_cast<size_t>(f) * width + c];
+    }
+
+    // Write the final image to a PPM file, only for aos
+    void write_ppm(string const & filename, vector<Vector> const & pixels, int width, int height) {
       ofstream file(filename);
       if (!file) {
         cerr << "Error: could not open file '" << filename << "' for writing.\n";
         return;
       }
 
-      int const height = static_cast<int>(pixels.size());
-      int const width  = static_cast<int>(pixels[0].size());
       file << "P3\n" << width << " " << height << "\n255\n";
 
       for (int y = height - 1; y >= 0; --y) {
         for (int x = 0; x < width; ++x) {
-          Vector const & c = pixels[static_cast<size_t>(y)][static_cast<size_t>(x)];
-          int const r      = static_cast<int>(255.999 * clamp(c.get_x()));
-          int const g      = static_cast<int>(255.999 * clamp(c.get_y()));
-          int const b      = static_cast<int>(255.999 * clamp(c.get_z()));
+          Vector const & c = pixel_at(pixels, width, y, x);
+
+          int const r = static_cast<int>(255.999 * clamp(c.get_x()));
+          int const g = static_cast<int>(255.999 * clamp(c.get_y()));
+          int const b = static_cast<int>(255.999 * clamp(c.get_z()));
+
           file << r << " " << g << " " << b << " ";
         }
         file << "\n";
       }
-      file.flush();
+
       file.close();
       cout << "Image written to " << filename << '\n';
     }
@@ -93,7 +101,7 @@ namespace render {
             pixel_color += ray_color(ray, scene, cfg.max_depth);
           }
           pixel_color /= static_cast<double>(cfg.samples);
-          // CAMBIO PARA INTENTAR OPTIMIZAR
+          // Change to try to optimize
           double const inv_gamma = 1.0 / cfg.gamma;
           pixel_color            = {
             pow(pixel_color.get_x(), inv_gamma),
@@ -158,8 +166,7 @@ namespace render {
     int const max_depth         = config.max_depth;
     double const gamma          = config.gamma;
 
-    vector<vector<Vector>> pixels(static_cast<size_t>(height),
-                                  vector<Vector>(static_cast<size_t>(width), Vector()));
+    std::vector<Vector> pixels(static_cast<size_t>(width) * height);
     cout << "Rendering " << width << "x" << height << " | Samples: " << samples_per_pixel
          << " | Depth: " << max_depth << '\n';
 
@@ -184,13 +191,13 @@ namespace render {
                    pow(pixel_color.get_z(), inv_gamma));
 
         // Clamp and store
-        pixels[static_cast<size_t>(f)][static_cast<size_t>(c)] = Vector(
+        pixel_at(pixels, width, f, c) = Vector(
             clamp(pixel_color.get_x()), clamp(pixel_color.get_y()), clamp(pixel_color.get_z()));
       }
     }
 
     cerr << "\nRendering complete.\n";
-    write_ppm(output_filename, pixels);
+    write_ppm(output_filename, pixels, width, height);
   }
 
 }  // namespace render
