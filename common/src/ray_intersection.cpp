@@ -4,7 +4,7 @@
 #include "../include/scene_descriptor_read.hpp"
 #include "../include/sphere.hpp"
 #include "../include/vector.hpp"
-#include <algorithm>
+// #include <algorithm>
 #include <cmath>
 #include <limits>
 using namespace std;
@@ -24,39 +24,33 @@ namespace render {
     return b * b - 4.0 * a * c;  // discriminant
   }
 
+  // Devuelve t >= 0 si hay intersección con la esfera, -1.0 si no.
   double evaluate_discriminant_Sphere(Ray const & ray, Sphere const & sphere) {
-    double const discriminant = obtain_discriminant_Sphere(ray, sphere);
+    Vector const rc  = ray.origin() - sphere.get_center();
+    double const rad = sphere.get_radius();
+
+    // El rayo está normalizado: |D| = 1  => a = 1
+    double const b = 2.0 * rc.dot(ray.direction());
+    double const c = rc.dot(rc) - rad * rad;
+
+    double const discriminant = b * b - 4.0 * c;  // a = 1
+
     if (discriminant < 0.0) {
       return -1.0;
     }
 
-    Vector const rc = ray.origin() - sphere.get_center();
-    double const a  = ray.direction().dot(ray.direction());
-    double const b  = 2.0 * rc.dot(ray.direction());
+    double const tolerance         = 1e-3;
+    double const sqrt_discriminant = std::sqrt(discriminant);
+    double const t1                = (-b - sqrt_discriminant) * 0.5;  // / (2*a) con a=1
+    double const t2                = (-b + sqrt_discriminant) * 0.5;
 
-    // tolerance
-    double const tolerance = 1e-3;
-
-    if (discriminant == 0) {
-      double const t = -b / (2.0 * a);
-      return (t > tolerance) ? t : -1.0;
-    }
-
-    double const sqrt_discriminant = sqrt(discriminant);
-    double const t1                = (-b - sqrt_discriminant) / (2.0 * a);
-    double const t2                = (-b + sqrt_discriminant) / (2.0 * a);
-
-    // tolerance check
-    if (t1 > tolerance and t2 > tolerance) {
-      return min(t1, t2);
-    }
-    if (t1 > tolerance) {
+    // Escoge el t positivo más cercano mayor que la tolerancia
+    if (t1 > tolerance and t1 < t2) {
       return t1;
     }
     if (t2 > tolerance) {
       return t2;
     }
-
     return -1.0;
   }
 
