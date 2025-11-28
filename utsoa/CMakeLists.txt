@@ -8,7 +8,7 @@ set(CURRENT_DIR_SRC_FILES
 )
 
 add_unit_test_target(
-   TARGET_NAME utsoa
+   TARGET_NAME utest-soa
    SOURCE_FILES ${COMMON_SRC_FILES} ${CURRENT_DIR_SRC_FILES}
    LIBRARY_FILTER soa
    COVERAGE_DIR coverage-soa
