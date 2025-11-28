@@ -35,7 +35,7 @@ private:
 class RenderAosTest : public ::testing::Test { };
 
 /**
- * @test PrintsUsageOnInvalidArgCount_0
+ * @test PrintsUsageOnInvalidArgCount_1_2_4
  * (Simulates 1 argument: "./render_aos")
  */
 TEST_F(RenderAosTest, PrintsUsageOnInvalidArgCount_1) {

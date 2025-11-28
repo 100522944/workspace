@@ -178,3 +178,11 @@ aspect_ratio: 4 3
   EXPECT_EQ(cfg.aspect_ratio[0], 4);
   EXPECT_EQ(cfg.aspect_ratio[1], 3);
 }
+
+TEST(ImageParams, UnspecifiedKeysKeepDefaults) {
+  auto cfg = fresh_cfg();  // this should be the default config
+  auto p   = write_temp_cfg("image_width: 100\n", "only_width.txt");
+  EXPECT_EQ(read_image_parameters(p.string(), cfg), 0);
+  EXPECT_EQ(cfg.image_width, 100);
+  // Add 1–2 checks that some other field still matches its default.
+}

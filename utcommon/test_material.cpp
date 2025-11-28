@@ -54,3 +54,36 @@ TEST(MaterialTest, ThrowsOnInvalidRefraction) {
 
   ASSERT_THROW(Material const mat(props), std::invalid_argument);
 }
+
+// Test that getters return the stored values
+TEST(MaterialTest, GettersReturnStoredValues) {
+  MaterialProperties props{};
+  props.name       = "Glass";
+  props.type       = MaterialType::Refractive;
+  props.r          = 0.1;
+  props.g          = 0.2;
+  props.b          = 0.3;
+  props.diffusion  = 0.0;
+  props.refraction = 1.5;
+
+  Material const mat(props);
+
+  // Name and type
+  EXPECT_EQ(mat.get_name(), std::string("Glass"));
+  EXPECT_EQ(mat.get_type(), MaterialType::Refractive);
+
+  // Reflectance stored as a Vector
+  render::Vector const refl = mat.get_reflectance();
+  EXPECT_DOUBLE_EQ(refl.get_x(), 0.1);
+  EXPECT_DOUBLE_EQ(refl.get_y(), 0.2);
+  EXPECT_DOUBLE_EQ(refl.get_z(), 0.3);
+
+  // Diffusion stored as a Vector (same value in all components)
+  render::Vector const diff = mat.get_diffusion();
+  EXPECT_DOUBLE_EQ(diff.get_x(), 0.0);
+  EXPECT_DOUBLE_EQ(diff.get_y(), 0.0);
+  EXPECT_DOUBLE_EQ(diff.get_z(), 0.0);
+
+  // Refraction index
+  EXPECT_DOUBLE_EQ(mat.get_refraction_index(), 1.5);
+}

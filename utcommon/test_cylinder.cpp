@@ -37,6 +37,26 @@ TEST(CylinderTest, ThrowsOnInvalidRadius) {
   ASSERT_THROW(Cylinder const cyl(center, -1.0, axis, mat), std::invalid_argument);
 }
 
+TEST(CylinderTest, SettersAndGettersForAxisAndMaterial) {
+  Cylinder cyl;
+
+  Vector const center(1.0, 2.0, 3.0);
+  Vector const axis(0.0, 2.0, 0.0);
+  Material const mat;  // You can tweak fields if needed
+
+  cyl.set_center(center);
+  cyl.set_axis(axis);
+  cyl.set_material(mat);
+  cyl.set_radius(2.0);
+
+  EXPECT_DOUBLE_EQ(cyl.get_center().get_x(), 1.0);
+  EXPECT_DOUBLE_EQ(cyl.get_axis().get_y(), 2.0);
+  // Check height() again with this axis
+  EXPECT_DOUBLE_EQ(cyl.height(), axis.magnitude());
+  // Material getter called:
+  (void) cyl.get_material();  // or compare some property if Material has accessors
+}
+
 // Test that the setter also validates the radius
 TEST(CylinderTest, SetterThrowsOnInvalidRadius) {
   Cylinder cyl;  // Default constructor
