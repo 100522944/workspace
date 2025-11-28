@@ -1,7 +1,7 @@
 #include "../common/include/material.hpp"
+#include "../common/include/vector.hpp"
 #include <gtest/gtest.h>
 #include <stdexcept>
-
 using render::Material;
 using render::MaterialProperties;
 using render::MaterialType;
