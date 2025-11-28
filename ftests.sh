@@ -204,14 +204,30 @@ run_error_test() {
 
   TOTAL_TESTS=$((TOTAL_TESTS + 1))
 
-  if "${exe}" "${args[@]}" >/dev/null 2>&1; then
+  # Desactivamos 'set -e' temporalmente para poder capturar el código de salida
+  set +e
+  # Ejecutamos el binario capturando stdout+stderr en "err"
+  local err
+  err=$("${exe}" "${args[@]}" 2>&1)
+  local ret=$?
+  # Volvemos a activar 'set -e'
+  set -e
+
+  if [[ $ret -eq 0 ]]; then
     fail "${label} (${exe_name} should have failed but returned 0)"
     return 1
+  fi
+
+  # Si hay mensaje de error, lo mostramos indentado
+  if [[ -n "$err" ]]; then
+    echo "    -> Program error message:"
+    echo "$err" | sed 's/^/       /'
   fi
 
   pass "${label}"
   return 0
 }
+
 
 
 # Positive tests. Here we will check that when introducing the correct parameters, the program works as expected.
