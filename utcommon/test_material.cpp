@@ -2,9 +2,69 @@
 #include "../common/include/vector.hpp"
 #include <gtest/gtest.h>
 #include <stdexcept>
+#include <string>
 using render::Material;
 using render::MaterialProperties;
 using render::MaterialType;
+
+// Test that the default constructor sets reasonable default values
+TEST(MaterialTest, DefaultConstructorSetsReasonableDefaults) {
+  Material const m;
+
+  //  As material.cpp: name = "default", type = Matte
+  EXPECT_EQ(m.get_name(), std::string("default"));
+  EXPECT_EQ(m.get_type(), MaterialType::Matte);
+
+  // Initialize the remainining values to zero
+  render::Vector const refl = m.get_reflectance();
+  EXPECT_DOUBLE_EQ(refl.get_x(), 0.0);
+  EXPECT_DOUBLE_EQ(refl.get_y(), 0.0);
+  EXPECT_DOUBLE_EQ(refl.get_z(), 0.0);
+
+  render::Vector const diff = m.get_diffusion();
+  EXPECT_DOUBLE_EQ(diff.get_x(), 0.0);
+  EXPECT_DOUBLE_EQ(diff.get_y(), 0.0);
+  EXPECT_DOUBLE_EQ(diff.get_z(), 0.0);
+
+  EXPECT_DOUBLE_EQ(m.get_refraction_index(), 0.0);
+}
+
+TEST(MaterialTest, DelegatingConstructorMatchesProperties) {
+  // Old constructor: Material(std::string, MaterialType, r, g, b, diffusion, refraction)
+  Material const m("Metallic", MaterialType::Metal, 0.2, 0.3, 0.4,  // RGB
+                   0.5,   // diffusion >= 0 is valid for Metal
+                   1.0);  // refraction (it is not used for Metal in validations)
+
+  EXPECT_EQ(m.get_name(), std::string("Metallic"));
+  EXPECT_EQ(m.get_type(), MaterialType::Metal);
+
+  render::Vector const refl = m.get_reflectance();
+  EXPECT_DOUBLE_EQ(refl.get_x(), 0.2);
+  EXPECT_DOUBLE_EQ(refl.get_y(), 0.3);
+  EXPECT_DOUBLE_EQ(refl.get_z(), 0.4);
+
+  render::Vector const diff = m.get_diffusion();
+  EXPECT_DOUBLE_EQ(diff.get_x(), 0.5);
+  EXPECT_DOUBLE_EQ(diff.get_y(), 0.5);
+  EXPECT_DOUBLE_EQ(diff.get_z(), 0.5);
+}
+
+TEST(MaterialTest, ToStringIncludesNameAndType) {
+  MaterialProperties props;
+  props.name = "TestMatte";
+  props.type = MaterialType::Matte;
+  props.r    = 0.5;
+  props.g    = 0.5;
+  props.b    = 0.5;
+
+  Material const mat(props);
+
+  std::string const s = mat.to_string();
+
+  // Check if the string reffers to the name and type
+  EXPECT_NE(s.find("Material[TestMatte]"), std::string::npos);
+  EXPECT_NE(s.find("Type=Matte"), std::string::npos);
+}
 
 // Test that a valid material can be constructed
 TEST(MaterialTest, ValidConstruction) {
