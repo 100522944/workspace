@@ -8,7 +8,7 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 CONFIG_PRESET="default"
-BUILD_PRESET="gcc-release"
+BUILD_PRESET="clang-tidy-release"
 
 AOS_BIN="${ROOT_DIR}/out/build/${CONFIG_PRESET}/aos/Release/render-aos"
 SOA_BIN="${ROOT_DIR}/out/build/${CONFIG_PRESET}/soa/Release/render-soa"
