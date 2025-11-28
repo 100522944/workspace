@@ -4,6 +4,7 @@
 #include "../include/scene_descriptor_read.hpp"
 #include "../include/sphere.hpp"
 #include "../include/vector.hpp"
+#include <algorithm>
 #include <cmath>
 #include <cstddef>
 #include <limits>
