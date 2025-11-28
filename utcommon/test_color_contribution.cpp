@@ -42,13 +42,13 @@ namespace {
     props.r    = 1.0;
     props.g    = 0.0;
     props.b    = 0.0;
-    // El resto de campos tiene valores por defecto válidos
+    // The rest of the fields have valid default values
 
-    Material matte(props);
+    Material const matte(props);
     scene.materials.emplace(props.name, matte);
 
-    // Esfera típica delante de la cámara
-    Sphere sphere(Vector(0.0, 0.0, -1.0), 0.5, matte);
+    // Sphere in front of the camera at (0,0,-1) with radius 0.5
+    Sphere const sphere(Vector(0.0, 0.0, -1.0), 0.5, matte);
     scene.spheres.push_back(sphere);
 
     return scene;

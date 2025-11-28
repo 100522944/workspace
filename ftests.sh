@@ -292,7 +292,19 @@ run_positive_test "${AOS_BIN}" "render-aos" "${CFG4}" "${SCN4}" "${REF4}" "${OUT
 run_positive_test "${SOA_BIN}" "render-soa" "${CFG4}" "${SCN4}" "${REF4}" "${OUT4_SOA}" \
   "T4 (SOA) config4 + scene4"
 
+# Test 5: config5 + scene5. Fifth image.
+CFG5="${TRIES_DIR}/config5.txt"
+SCN5="${TRIES_DIR}/scene5.txt"
+REF5="${TRIES_DIR}/s5.ppm"
 
+OUT5_AOS="${FT_OUT_DIR}/output_aos5.ppm"
+OUT5_SOA="${FT_OUT_DIR}/output_soa5.ppm"
+
+run_positive_test "${AOS_BIN}" "render-aos" "${CFG5}" "${SCN5}" "${REF5}" "${OUT5_AOS}" \
+  "T5 (AOS) config5 + scene5"
+
+run_positive_test "${SOA_BIN}" "render-soa" "${CFG5}" "${SCN5}" "${REF5}" "${OUT5_SOA}" \
+  "T5 (SOA) config5 + scene5"
 
 # Error tests. Now we will force some bad inputs so that we can see that the correct error handling is done.   
 echo -e "${YELLOW}Running functional error-handling tests${NC}"

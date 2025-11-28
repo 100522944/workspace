@@ -130,6 +130,12 @@ TEST(ImageParams, BackgroundColorsAreInUnitInterval) {
   EXPECT_NE(read_image_parameters(p3.string(), c3), 0);
 }
 
+TEST(ImageParams, GammaMustBeNumeric) {
+  auto p   = write_temp_cfg("gamma: hola\n", "bad_gamma.txt");
+  auto cfg = fresh_cfg();
+  EXPECT_NE(read_image_parameters(p.string(), cfg), 0);
+}
+
 TEST(ImageParams, CameraVectorsRequireThreeValues) {
   auto p1 = write_temp_cfg("camera_position: 0 1\n", "pos2.txt");
   auto p2 = write_temp_cfg("camera_target: 0 1\n", "tgt2.txt");
