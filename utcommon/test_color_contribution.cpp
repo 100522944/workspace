@@ -1,18 +1,24 @@
 #include <gtest/gtest.h>
 
 #include "../common/include/color_contribution.hpp"  // render::ray_color, render::reflect, render::refract
-#include "../common/include/ray.hpp"                 // render::Ray
+#include "../common/include/material.hpp"
+#include "../common/include/ray.hpp"                    // render::Ray
 #include "../common/include/scene_descriptor_read.hpp"  // render::SceneData
-#include "../common/include/vector.hpp"                 // render::Vector
+#include "../common/include/sphere.hpp"
+#include "../common/include/vector.hpp"  // render::Vector
 #include <array>
 
 namespace {
 
+  using render::Material;
+  using render::MaterialProperties;
+  using render::MaterialType;
   using render::Ray;
   using render::ray_color;
   using render::reflect;
   using render::refract;
   using render::SceneData;
+  using render::Sphere;
   using render::Vector;
 
   // Minimal scene with only background colors set.
@@ -21,6 +27,30 @@ namespace {
     SceneData scene{};
     scene.config.background_dark_color  = dark;
     scene.config.background_light_color = light;
+    return scene;
+  }
+
+  // Scene with a single matte sphere in front of the camera.
+  SceneData make_scene_with_matte_sphere() {
+    SceneData scene{};
+    scene.config.background_dark_color  = {0.0, 0.0, 0.0};
+    scene.config.background_light_color = {0.0, 0.0, 0.0};
+
+    MaterialProperties props;
+    props.name = "m1";
+    props.type = MaterialType::Matte;
+    props.r    = 1.0;
+    props.g    = 0.0;
+    props.b    = 0.0;
+    // The rest of the fields have valid default values
+
+    Material const matte(props);
+    scene.materials.emplace(props.name, matte);
+
+    // Sphere in front of the camera at (0,0,-1) with radius 0.5
+    Sphere const sphere(Vector(0.0, 0.0, -1.0), 0.5, matte);
+    scene.spheres.push_back(sphere);
+
     return scene;
   }
 
@@ -37,25 +67,25 @@ TEST(ColorContribution, ReturnsBlackWhenDepthIsZero) {
   EXPECT_NEAR(c.get_z(), 0.0, 1e-12);
 }
 
-// In your code, for no-hit rays: t = 0.5 * (normalize(dir).y + 1)
-// color = (1 - t) * dark + t * light
-TEST(ColorContribution, SkyGradient_UsesDarkAtBottom_LightAtTop) {
-  // Definimos: Dark = (0,0,0), Light = (1,1,1)
+// for no-hit rays: m = 0.5 * (normalize(dir).y + 1)
+// color = (1 - m) * Light + m * Dark
+TEST(ColorContribution, SkyGradient_LightAtBottom_BlackAtTop) {
+  // We define: Dark = (0,0,0), Light = (1,1,1)
   auto scene = make_scene_with_bg({0.0, 0.0, 0.0}, {1.0, 1.0, 1.0});
 
-  // CASO 1: Abajo (y = -1) -> m = 0
-  // Según PDF Eq 610: c = (1-0)*Light + 0*Dark = LIGHT (1.0)
+  // Case 1: (y = -1) -> m = 0
+  // c = (1-0)*Light + 0*Dark = LIGHT (1.0)
   {
     Ray const ray(Vector(0.0, 0.0, 0.0), Vector(0.0, -1.0, 0.0));
     Vector const c = ray_color(ray, scene, /*depth=*/10);
 
-    // CAMBIO: Esperamos 1.0 (Light/Blanco), no 0.0
+    // We expect 1.0 (Light/white), no 0.0
     EXPECT_NEAR(c.get_x(), 1.0, 1e-12);
     EXPECT_NEAR(c.get_y(), 1.0, 1e-12);
     EXPECT_NEAR(c.get_z(), 1.0, 1e-12);
   }
 
-  // CASO 2: Horizonte (y = 0) -> m = 0.5 (Mezcla 50/50)
+  // horizont (y = 0) -> m = 0.5 (mix 50/50)
   {
     Ray const ray(Vector(0.0, 0.0, 0.0), Vector(0.0, 0.0, 1.0));
     Vector const c = ray_color(ray, scene, /*depth=*/10);
@@ -64,21 +94,35 @@ TEST(ColorContribution, SkyGradient_UsesDarkAtBottom_LightAtTop) {
     EXPECT_NEAR(c.get_z(), 0.5, 1e-12);
   }
 
-  // CASO 3: Arriba (y = +1) -> m = 1
-  // Según PDF Eq 610: c = (1-1)*Light + 1*Dark = DARK (0.0)
+  // (y = +1) -> m = 1
+  //  c = (1-1)*Light + 1*Dark = DARK (0.0)
   {
     Ray const ray(Vector(0.0, 0.0, 0.0), Vector(0.0, 1.0, 0.0));
     Vector const c = ray_color(ray, scene, /*depth=*/10);
 
-    // CAMBIO: Esperamos 0.0 (Dark/Negro), no 1.0
+    // We expect 0.0 (Dark/Black), no 1.0
     EXPECT_NEAR(c.get_x(), 0.0, 1e-12);
     EXPECT_NEAR(c.get_y(), 0.0, 1e-12);
     EXPECT_NEAR(c.get_z(), 0.0, 1e-12);
   }
 }
 
-// -------------------- Pure math helpers --------------------
+TEST(ColorContribution, HitWithDepthOneReturnsBlackForMatte) {
+  auto scene = make_scene_with_matte_sphere();
 
+  // Ray from the origin towards the sphere at (0,0,-1)
+  Ray const ray(Vector(0.0, 0.0, 0.0), Vector(0.0, 0.0, -1.0));
+
+  // depth = 1 → the first bounce calls ray_color(..., depth-1 = 0),
+  // which always returns black, regardless of randomness.
+  Vector const c = ray_color(ray, scene, /*depth=*/1);
+
+  EXPECT_NEAR(c.get_x(), 0.0, 1e-12);
+  EXPECT_NEAR(c.get_y(), 0.0, 1e-12);
+  EXPECT_NEAR(c.get_z(), 0.0, 1e-12);
+}
+
+// Math helpers
 TEST(ColorContributionHelpers, ReflectMirrorsAroundNormal) {
   // Incoming vector at 45 degrees to normal (z-axis)
   Vector const v = Vector(1.0, 0.0, -1.0).normalize();

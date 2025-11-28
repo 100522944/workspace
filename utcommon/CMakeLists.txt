@@ -27,7 +27,7 @@ set(CURRENT_DIR_SRC_FILES
 )
 
 add_unit_test_target(
-  TARGET_NAME utcommon
+  TARGET_NAME utest-common
   SOURCE_FILES ${COMMON_SRC_FILES} ${CURRENT_DIR_SRC_FILES}
   LIBRARY_FILTER common
   COVERAGE_DIR coverage-common

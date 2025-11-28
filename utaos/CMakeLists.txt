@@ -9,7 +9,7 @@ set(CURRENT_DIR_SRC_FILES
 )
 
 add_unit_test_target(
-  TARGET_NAME utaos
+  TARGET_NAME utest-aos
   SOURCE_FILES ${COMMON_SRC_FILES} ${CURRENT_DIR_SRC_FILES}
   LIBRARY_FILTER aos
   COVERAGE_DIR coverage-aos
