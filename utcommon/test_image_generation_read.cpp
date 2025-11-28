@@ -186,9 +186,27 @@ aspect_ratio: 4 3
 }
 
 TEST(ImageParams, UnspecifiedKeysKeepDefaults) {
-  auto cfg = fresh_cfg();  // this should be the default config
-  auto p   = write_temp_cfg("image_width: 100\n", "only_width.txt");
-  EXPECT_EQ(read_image_parameters(p.string(), cfg), 0);
+  // Start from a configuration with known values
+  RenderConfiguration cfg{};
+  cfg.aspect_ratio[0] = 4;
+  cfg.aspect_ratio[1] = 3;
+  cfg.gamma           = 1.8;
+  cfg.field_of_view   = 45.0;
+
+  // Keep a copy of the initial configuration
+  RenderConfiguration cfg_before = cfg;
+
+  // Config file that only overrides image_width
+  auto p = write_temp_cfg("image_width: 100\n", "only_width.txt");
+
+  ASSERT_EQ(read_image_parameters(p.string(), cfg), 0);
+
+  // The key in the file must be updated
   EXPECT_EQ(cfg.image_width, 100);
-  // Add 1–2 checks that some other field still matches its default.
+
+  // Other keys that are not mentioned must keep their previous value
+  EXPECT_EQ(cfg.aspect_ratio[0], cfg_before.aspect_ratio[0]);
+  EXPECT_EQ(cfg.aspect_ratio[1], cfg_before.aspect_ratio[1]);
+  EXPECT_DOUBLE_EQ(cfg.gamma, cfg_before.gamma);
+  EXPECT_DOUBLE_EQ(cfg.field_of_view, cfg_before.field_of_view);
 }
