@@ -69,8 +69,8 @@ namespace render {
 
       Vector const d_r = (d_r1.normalize() + phi).normalize();
 
-      Vector const origin_offset = hit.point + (hit.normal * 1e-3);
-      Ray const scattered(origin_offset, d_r);
+      //Vector const origin_offset = hit.point + (hit.normal * 1e-3);
+      Ray const scattered(hit.point, d_r);
 
       return mat.get_reflectance().componentwise_mult(ray_color(scattered, scene, depth - 1));
     }
