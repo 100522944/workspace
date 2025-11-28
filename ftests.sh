@@ -173,18 +173,24 @@ run_positive_test() {
   local label="$7"
 
   TOTAL_TESTS=$((TOTAL_TESTS + 1)) # Counter of the computed tests.
+  #Measure time
+  local start end elapsed
+  start=$(date +%s.%N)
 
   if ! "${exe}" "${cfg}" "${scene}" "${out}" >/dev/null 2>&1; then
     fail "${label} (${exe_name} exited with error)"
     return 1
   fi
+  #Obtain fnnish time and time elapsed
+  end=$(date +%s.%N)
+  elapsed=$(awk -v s="$start" -v e="$end" 'BEGIN { printf "%.3f", e - s }')
 
   if ! compare_ppm "${ref}" "${out}"; then
     fail "${label} (PPM mismatch: ${out} vs ${ref})"
     return 1
   fi
 
-  pass "${label}"
+  pass "${label} (t = ${elapsed}s)"
   return 0
 }
 
@@ -396,8 +402,9 @@ run_error_test "${SOA_BIN}" "render-soa" "SCN5 extra sphere data" "${CFG1}" "${S
 echo
 echo "==============================================="
 echo " Functional tests finished"
-echo " Total tests : ${TOTAL_TESTS}"
-echo " Failed      : ${FAILED_TESTS}"
+echo " Outputs written on : ${FT_OUT_DIR}"
+echo " Total tests        : ${TOTAL_TESTS}"
+echo " Failed             : ${FAILED_TESTS}"
 echo "==============================================="
 
 if [[ "${FAILED_TESTS}" -ne 0 ]]; then

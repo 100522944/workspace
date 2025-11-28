@@ -3,7 +3,6 @@
 #include "../../common/include/render_image.hpp"
 #include "../../common/include/scene_descriptor_read.hpp"
 #include "../../common/include/viewpoint.hpp"
-#include <chrono>  //QUITAR
 #include <iostream>
 #include <string>
 #include <vector>
@@ -32,16 +31,8 @@ int render_aos_core(std::vector<std::string> const & args) {
   SceneData const scene = load_scene_from_file(scene_file, config);
   Viewpoint const camera(config);
 
-  // Measure time taken to render
-  auto const start = std::chrono::high_resolution_clock::now();
-
   render_image_aos(scene, config, camera, output_file);
 
-  auto const end                           = std::chrono::high_resolution_clock::now();
-  std::chrono::duration<double> const diff = end - start;
-  // Measure time taken end
-
   cout << "\nRendering completed successfully: " << output_file << "\n";
-  cout << "Rendering time spent: " << diff.count() << " seconds\n";
   return 0;
 }
