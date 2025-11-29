@@ -181,7 +181,7 @@ run_positive_test() {
     fail "${label} (${exe_name} exited with error)"
     return 1
   fi
-  #Obtain fnnish time and time elapsed
+  #Obtain finish time and time elapsed
   end=$(date +%s.%N)
   elapsed=$(awk -v s="$start" -v e="$end" 'BEGIN { printf "%.3f", e - s }')
 
@@ -423,6 +423,16 @@ EOF
 # Here, we have added extra data after the sphere definition line.
 run_error_test "${AOS_BIN}" "render-aos" "SCN5 extra sphere data" "${CFG1}" "${SCN_BAD5}" "${FT_OUT_DIR}/bad_scn5.ppm"
 run_error_test "${SOA_BIN}" "render-soa" "SCN5 extra sphere data" "${CFG1}" "${SCN_BAD5}" "${FT_OUT_DIR}/bad_scn5.ppm"
+
+# Sixth scene test: Insufficient data.
+SCN_BAD6="${BAD_DIR}/scn_extra_sphere_data.txt"
+cat > "${SCN_BAD6}" << EOF
+matte: m1 0.2 0.3
+sphere: 0 0 0 1 m1
+EOF
+# Here, we have added extra data after the sphere definition line.
+run_error_test "${AOS_BIN}" "render-aos" "SCN6 extra sphere data" "${CFG1}" "${SCN_BAD6}" "${FT_OUT_DIR}/bad_scn6.ppm"
+run_error_test "${SOA_BIN}" "render-soa" "SCN6 extra sphere data" "${CFG1}" "${SCN_BAD6}" "${FT_OUT_DIR}/bad_scn6.ppm"
 
 
 # Summary: final print.
