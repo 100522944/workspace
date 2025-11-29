@@ -145,10 +145,11 @@ TEST(RayIntersection, Sphere_OriginInsidePicksExitIntersection) {
   EXPECT_NEAR(hit.point.get_y(), 0.0, 1e-12);
   EXPECT_NEAR(hit.point.get_z(), 1.0, 1e-12);
 
-  // Normal should point outwards along +Z.
+  // Normal is oriented against the ray direction (here along -Z).
+  EXPECT_FALSE(hit.front_face);
   EXPECT_NEAR(hit.normal.get_x(), 0.0, 1e-12);
   EXPECT_NEAR(hit.normal.get_y(), 0.0, 1e-12);
-  EXPECT_NEAR(hit.normal.get_z(), 1.0, 1e-12);
+  EXPECT_NEAR(hit.normal.get_z(), -1.0, 1e-12);
 }
 
 // Cylinder

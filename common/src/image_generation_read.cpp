@@ -1,5 +1,6 @@
 #include "../include/image_generation_read.hpp"
 #include <array>
+#include <cctype>
 #include <fstream>
 #include <iostream>
 #include <sstream>
@@ -21,7 +22,9 @@ namespace {
   }
 
   bool has_extra_data(istringstream & iss) {
-    return iss.rdbuf()->in_avail() != 0;
+    std::string dummy;
+    // operator>> skips whitespace; if we can still read something, it's extra data
+    return static_cast<bool>(iss >> dummy);
   }
 
   int config_error(string const & key, string const & line, string const & msg) {
@@ -208,14 +211,19 @@ int read_image_parameters(string const & fileName, RenderConfiguration & cfg) {
 
   string line;
   while (getline(file, line)) {  // consider the loop while there is still lines to read in the file
-    if (line.empty()) {
-      continue;  // we do not consider empty lines
+    bool only_ws = true;
+    for (char const ch : line) {
+      if (!static_cast<bool>(std::isspace(static_cast<unsigned char>(ch)))) {
+        only_ws = false;
+        break;
+      }
     }
-
+    if (only_ws) {
+      continue;  // ignore blank / whitespace-only lines
+    }
     istringstream iss(line);
     string key;
     iss >> key;
-
     if (key.back() != ':') {  // each label has tohave the ':'after
       return config_error(key, line, "Malformed configuration key (missing ':')");
     }
