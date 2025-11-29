@@ -29,6 +29,7 @@ TEST(MaterialTest, DefaultConstructorSetsReasonableDefaults) {
   EXPECT_DOUBLE_EQ(m.get_refraction_index(), 0.0);
 }
 
+// Test that the delegating constructor correctly sets all properties
 TEST(MaterialTest, DelegatingConstructorMatchesProperties) {
   // Old constructor: Material(std::string, MaterialType, r, g, b, diffusion, refraction)
   Material const m("Metallic", MaterialType::Metal, 0.2, 0.3, 0.4,  // RGB
