@@ -28,20 +28,24 @@ namespace render {
       return x;
     }
 
+    // Compute linear index for 2D pixel coordinates
     inline std::size_t idx(int width, int f, int c) {
       return static_cast<std::size_t>(f) * static_cast<std::size_t>(width) +
              static_cast<std::size_t>(c);
     }
 
+    // Pixel index
     inline std::size_t pixel_index(int width, int f, int c) {
       return static_cast<std::size_t>(f) * static_cast<std::size_t>(width) +
              static_cast<std::size_t>(c);
     }
 
+    // Access pixel at (f, c)
     inline Vector & pixel_at(std::vector<Vector> & img, int width, int f, int c) {
       return img[pixel_index(width, f, c)];
     }
 
+    // Const access pixel at (f, c)
     inline Vector const & pixel_at(std::vector<Vector> const & img, int width, int f, int c) {
       return img[pixel_index(width, f, c)];
     }
@@ -73,13 +77,14 @@ namespace render {
       cout << "Image written to " << filename << '\n';
     }
 
-    // SOA rendering loop
+    // Structure of Arrays (SOA) buffers
     struct SoaBuffers {
       std::vector<double> red;
       std::vector<double> green;
       std::vector<double> blue;
     };
 
+    // SOA configuration
     struct SoaConfig {
       int width;
       int height;
@@ -89,6 +94,7 @@ namespace render {
       string output_file;
     };
 
+    // Initialize SOA buffers with given width and height
     SoaBuffers init_buffers(int width, int height) {
       SoaBuffers buf;
       size_t const n = static_cast<size_t>(width) * static_cast<size_t>(height);
@@ -98,6 +104,7 @@ namespace render {
       return buf;
     }
 
+    // Main rendering loop for SOA
     void render_pixels(SceneData const & scene, Viewpoint const & camera, SoaConfig const & cfg,
                        SoaBuffers & buf) {
       // Change to try to optimize
@@ -150,7 +157,7 @@ namespace render {
   }  // namespace
 
   // public definitions
-
+  // Main rendering loop for SOA
   void render_image_soa(SceneData const & scene, RenderConfiguration const & config,
                         Viewpoint const & camera, string const & output_file) {
     SoaConfig const cfg{config.image_width, camera.image_height, config.samples_per_pixel,
@@ -164,7 +171,7 @@ namespace render {
     write_ppm_soa(buf, cfg);
   }
 
-  // Main rendering loop
+  // Main rendering loop for AOS
   void render_image_aos(SceneData const & scene, RenderConfiguration const & config,
                         Viewpoint const & camera, string const & output_filename) {
     int const width             = config.image_width;

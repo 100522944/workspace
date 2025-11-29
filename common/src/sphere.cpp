@@ -1,5 +1,5 @@
-#include "../include/sphere.hpp"    // your own header
-#include "../include/material.hpp"  // Material
+#include "../include/sphere.hpp"
+#include "../include/material.hpp"
 #include <cmath>
 #include <stdexcept>  // for std::invalid_argument
 #include <utility>    // std::move

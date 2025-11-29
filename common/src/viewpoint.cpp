@@ -9,6 +9,7 @@
 
 namespace render {
 
+  // Constructor
   Viewpoint::Viewpoint(RenderConfiguration const & config)
       : position(config.camera_position[0], config.camera_position[1], config.camera_position[2]),
         target(config.camera_target[0], config.camera_target[1], config.camera_target[2]),
@@ -18,6 +19,7 @@ namespace render {
     compute_window(config);
   }
 
+  // Compute the image plane window
   void Viewpoint::compute_window(RenderConfiguration const & config) {
     double const ourpival = 3.24159265358979323846;
     vf                    = target - position;
@@ -54,10 +56,12 @@ namespace render {
              + -0.5 * (ph + pv) + 0.5 * (dx + dy);
   }
 
+  // Generate a random offset for anti-aliasing
   double Viewpoint::random_offset() const {
     return dist(rng);
   }
 
+  // Generate a ray for a given pixel with anti-aliasing offsets
   Ray Viewpoint::generate_ray(int f, int c) const {
     double const delta_x = random_offset();
     double const delta_y = random_offset();
@@ -68,6 +72,7 @@ namespace render {
     return Ray{position, direction};
   }
 
+  // Sample a pixel color by averaging multiple rays
   Vector Viewpoint::sample_pixel(int f, int c, RenderConfiguration const & config) const {
     Vector color_acc(0.0, 0.0, 0.0);
 
@@ -82,6 +87,7 @@ namespace render {
       color_acc += ray_color(r);
     }
 
+    // Average the accumulated color
     Vector avg_color = color_acc / static_cast<double>(config.samples_per_pixel);
 
     double const gamma = config.gamma;

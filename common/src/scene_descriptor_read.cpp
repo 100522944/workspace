@@ -18,7 +18,8 @@ namespace render {
 
   namespace {
 
-    // Helper: Trim whitespace from both ends
+    // Helpers
+    // Trim whitespace from both ends
     inline std::string trim(std::string const & s) {
       auto const start = s.find_first_not_of(" \t");
       if (start == std::string::npos) {
@@ -28,7 +29,7 @@ namespace render {
       return s.substr(start, end - start + 1);
     }
 
-    // Helper: Check if a line is empty or whitespace only
+    // Check if a line is empty or whitespace only
     inline bool is_blank(std::string const & line) {
       return rng_all_of(line, is_space_char);
     }
@@ -36,7 +37,6 @@ namespace render {
     namespace detail {
 
       // Parse a Material line
-
       Material parse_material(std::istringstream & iss, std::string const & label,
                               std::string const & line) {
         MaterialProperties props;
@@ -146,15 +146,15 @@ namespace render {
 
     }  // namespace detail
 
-    // Helper function because tload_scene_from file had 41 lines
+    // Helper function because load_scene_from file had 41 lines
     void handle_scene_line(std::string line, SceneData & scene) {
-      line = trim(line);  // get line
+      line = trim(line);  // Get line
       if (line.empty() or is_blank(line)) {
         return;
       }
       std::istringstream iss(line);
       std::string label;
-      iss >> label;  // store the first word to check the label
+      iss >> label;  // Store the first word to check the label
 
       if (label == "matte:" or label == "metal:" or label == "refractive:") {  // Material parsing
         Material const m = detail::parse_material(iss, label, line);
@@ -191,8 +191,8 @@ namespace render {
     if (!file.is_open()) {
       throw std::runtime_error("Error: Cannot open scene file " + filename);
     }
-    SceneData scene;     // initialize a class to store the read data
-    scene.config = cfg;  // guarda la configuración en la escena
+    SceneData scene;     // Initialize a class to store the read data
+    scene.config = cfg;  // Store the configuration in the scene
 
     rng().seed(static_cast<std::uint64_t>(cfg.material_rng_seed));
 
