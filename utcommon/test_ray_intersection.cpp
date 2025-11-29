@@ -57,7 +57,7 @@ namespace {
 
 // Check if there is no intersection in an empty scene
 TEST(RayIntersection, EmptySceneReturnsFalse) {
-  SceneData sc = empty_scene();
+  SceneData const sc = empty_scene();
   Ray const ray(Vector(0, 0, 5), Vector(0, 0, -1));
 
   Intersection hit{};

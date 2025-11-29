@@ -56,8 +56,8 @@ namespace {
 
 }  // namespace
 
-// -------------------- ray_color (no hits → sky) --------------------
-
+// ray_color (no hits -> sky)
+// Test that depth = 0 always returns black
 TEST(ColorContribution, ReturnsBlackWhenDepthIsZero) {
   auto scene = make_scene_with_bg({0.1, 0.2, 0.3}, {0.9, 0.8, 0.7});
   Ray const ray(Vector(0.0, 0.0, 0.0), Vector(1.0, 0.0, 0.0));
@@ -67,8 +67,8 @@ TEST(ColorContribution, ReturnsBlackWhenDepthIsZero) {
   EXPECT_NEAR(c.get_z(), 0.0, 1e-12);
 }
 
-// for no-hit rays: m = 0.5 * (normalize(dir).y + 1)
-// color = (1 - m) * Light + m * Dark
+// No-hit rays: m = 0.5 * (normalize(dir).y + 1)
+// Color = (1 - m) * Light + m * Dark
 TEST(ColorContribution, SkyGradient_LightAtBottom_BlackAtTop) {
   // We define: Dark = (0,0,0), Light = (1,1,1)
   auto scene = make_scene_with_bg({0.0, 0.0, 0.0}, {1.0, 1.0, 1.0});
@@ -107,6 +107,7 @@ TEST(ColorContribution, SkyGradient_LightAtBottom_BlackAtTop) {
   }
 }
 
+// Test that a hit with depth = 1 returns black for a matte material
 TEST(ColorContribution, HitWithDepthOneReturnsBlackForMatte) {
   auto scene = make_scene_with_matte_sphere();
 
@@ -122,7 +123,8 @@ TEST(ColorContribution, HitWithDepthOneReturnsBlackForMatte) {
   EXPECT_NEAR(c.get_z(), 0.0, 1e-12);
 }
 
-// Math helpers
+// Helpers
+// Test that a reflection vector is correctly computed
 TEST(ColorContributionHelpers, ReflectMirrorsAroundNormal) {
   // Incoming vector at 45 degrees to normal (z-axis)
   Vector const v = Vector(1.0, 0.0, -1.0).normalize();
@@ -135,6 +137,7 @@ TEST(ColorContributionHelpers, ReflectMirrorsAroundNormal) {
   EXPECT_NEAR(r.get_z(), -v.get_z(), 1e-12);
 }
 
+// Test refraction vector computation for edge cases
 TEST(ColorContributionHelpers, RefractSnellLawEdgeCases) {
   // Ray entering from air (n1=1) into glass (n2=1.5): eta = n1/n2 = 2/3 ~ 0.6667
   Vector const n  = Vector(0.0, 0.0, 1.0);   // surface normal

@@ -56,6 +56,7 @@ TEST(CylinderTest, ThrowsOnInvalidRadius) {
   ASSERT_THROW(Cylinder const cyl(center, -1.0, axis, mat), std::invalid_argument);
 }
 
+// Test the setters and getters for the center, axis, radius and material
 TEST(CylinderTest, SettersAndGettersForAxisAndMaterial) {
   Cylinder cyl;
 
