@@ -34,8 +34,8 @@ TEST(ViewpointTest, ImageHeightRespectsAspectRatio) {
   EXPECT_GT(vp.image_height, 0);
 }
 
-// 2. Test random_offset stays in [0,1)
-TEST(ViewpointTest, RandomOffsetInUnitInterval) {
+// 2. Test random_offset stays in [-0.5, 0.5)
+TEST(ViewpointTest, RandomOffsetInJitterRange) {
   RenderConfiguration config{};
 
   config.image_width     = 10;
@@ -48,18 +48,20 @@ TEST(ViewpointTest, RandomOffsetInUnitInterval) {
 
   Viewpoint const vp(config);
   double const first = vp.random_offset();
-  ASSERT_TRUE(std::isfinite(first));
-  EXPECT_GE(first, 0.0);
-  EXPECT_LT(first, 1.0);
 
-  // We take some more different values and check they are within [0,1)
+  // First sample should be finite and within [-0.5, 0.5)
+  ASSERT_TRUE(std::isfinite(first));
+  EXPECT_GE(first, -0.5);
+  EXPECT_LT(first, 0.5);
+
+  // We take some more values and check they are within [-0.5, 0.5)
   // and not all identical.
   bool seen_different = false;
   for (int i = 0; i < 20; ++i) {
     double const r = vp.random_offset();
     EXPECT_TRUE(std::isfinite(r));
-    EXPECT_GE(r, 0.0);
-    EXPECT_LT(r, 1.0);
+    EXPECT_GE(r, -0.5);
+    EXPECT_LT(r, 0.5);
     if (!seen_different and r != first) {
       seen_different = true;
     }
