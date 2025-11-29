@@ -6,6 +6,7 @@
 
 namespace render {
 
+  // Default constructor
   Cylinder::Cylinder()
       : center(Vector(0.0, 0.0, 0.0)), radius(1.0),
         axis(Vector(0.0, 1.0, 0.0))  // Default axis along Y

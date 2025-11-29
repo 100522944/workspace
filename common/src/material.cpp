@@ -9,7 +9,7 @@
 namespace render {
 
   std::mt19937_64 & rng() {
-    // Generador compartido sin seed fija aquí
+    // Shared generator without fixed seed here
     static std::mt19937_64 shared_generator;
     return shared_generator;
   }
@@ -37,9 +37,7 @@ namespace render {
 
   }  // anonymous namespace
 
-  // ---------------------------------------------------------------------------
   // Constructors
-  // ---------------------------------------------------------------------------
   Material::Material() : name("default"), type(MaterialType::Matte) { }
 
   Material::Material(MaterialProperties props)
@@ -61,9 +59,7 @@ namespace render {
                      double refr)
       : Material(MaterialProperties{std::move(n), t, rr, gg, bb, diff, refr}) { }
 
-  // ---------------------------------------------------------------------------
   // Utility method
-  // ---------------------------------------------------------------------------
   std::string Material::to_string() const {
     std::ostringstream oss;
     oss << "Material[" << name << "] Type=" << material_type_to_string(type);
@@ -77,6 +73,7 @@ namespace render {
     return oss.str();
   }
 
+  // Getters
   MaterialType Material::get_type() const noexcept {
     return type;
   }
@@ -93,7 +90,6 @@ namespace render {
     return refraction;
   }
 
-  // material.cpp
   std::string const & Material::get_name() const noexcept {
     return name;
   }

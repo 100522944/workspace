@@ -27,6 +27,7 @@ namespace render {
 
   namespace {
 
+    // Generate a random vector with each component in [min_val, max_val)
     Vector random_vector_range(std::mt19937_64 & rng, double min_val, double max_val) {
       static std::uniform_real_distribution<double> unit_dist(0.0, 1.0);
       double const span = max_val - min_val;
@@ -34,7 +35,7 @@ namespace render {
       return {sample(), sample(), sample()};
     }
 
-    // matte handler
+    // Matte handler
     Vector handle_matte_material(Material const & mat, Intersection const & hit,
                                  SceneData const & scene, int depth) {
       Vector const random_vec = random_vector_range(render::rng(), -1.0, 1.0);
@@ -54,7 +55,7 @@ namespace render {
       return mat.get_reflectance().componentwise_mult(ray_color(scattered, scene, depth - 1));
     }
 
-    // metal handler
+    // Metal handler
     Vector handle_metal_material(Intersection const & hit, SceneData const & scene, int depth,
                                  Ray const & ray) {
       Material const & mat = hit.material;
@@ -69,18 +70,19 @@ namespace render {
 
       Vector const d_r = (d_r1.normalize() + phi).normalize();
 
-      //Vector const origin_offset = hit.point + (hit.normal * 1e-3);
+      // Vector const origin_offset = hit.point + (hit.normal * 1e-3);
       Ray const scattered(hit.point, d_r);
 
       return mat.get_reflectance().componentwise_mult(ray_color(scattered, scene, depth - 1));
     }
 
+    // White color creator
     Vector create_color_white(SceneData const & scene) {
       return {scene.config.background_light_color[0], scene.config.background_light_color[1],
               scene.config.background_light_color[2]};
     }
 
-    // refractive handler
+    // Refractive handler
     Vector handle_refractive_material(Intersection const & hit, SceneData const & scene, int depth,
                                       Ray const & ray) {
       Material const & mat = hit.material;
@@ -111,6 +113,7 @@ namespace render {
       return Vector(1.0, 1.0, 1.0).componentwise_mult(ray_color(scattered, scene, depth - 1));
     }
 
+    // Black color creator
     Vector create_color_black(SceneData const & scene) {
       return {scene.config.background_dark_color[0], scene.config.background_dark_color[1],
               scene.config.background_dark_color[2]};

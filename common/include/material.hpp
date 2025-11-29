@@ -27,7 +27,6 @@ namespace render {
     double b{0.0};
     double diffusion{0.0};
     double refraction{1.0};
-    // mutable std::mt19937_64 generator{std::random_device{}()};
 
   public:
     // Constructors

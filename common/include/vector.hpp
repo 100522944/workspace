@@ -6,15 +6,15 @@ namespace render {
 
   class Vector {
   public:
-    // --- Atributes ---
+    // Atributes
     double x, y, z;
 
-    // --- Constructors ---
+    // Constructors
     constexpr Vector() noexcept : x(0.0), y(0.0), z(0.0) { }
 
     constexpr Vector(double xx, double yy, double zz) noexcept : x(xx), y(yy), z(zz) { }
 
-    // --- Basic operators ---
+    // Basic operators
     Vector operator+(Vector const & other) const noexcept {
       return {x + other.x, y + other.y, z + other.z};
     }
@@ -59,7 +59,7 @@ namespace render {
       return *this;
     }
 
-    // --- Operations ---
+    // Operations
     [[nodiscard]] double dot(Vector const & other) const noexcept {
       return x * other.x + y * other.y + z * other.z;
     }
@@ -88,7 +88,7 @@ namespace render {
       return *this - unit_axis * (this->dot(unit_axis));
     }
 
-    // --- Getters / setters ---
+    // Getters / setters
     [[nodiscard]] constexpr double get_x() const noexcept { return x; }
 
     [[nodiscard]] constexpr double get_y() const noexcept { return y; }
@@ -102,7 +102,7 @@ namespace render {
     void set_z(double zz) noexcept { z = zz; }
   };
 
-  // --- External operators ---
+  // External operators
   [[nodiscard]] inline Vector operator*(double scalar, Vector const & v) noexcept {
     return v * scalar;
   }

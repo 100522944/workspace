@@ -11,29 +11,33 @@ using namespace std;
 // Helper functions
 namespace {
 
+  // Parse a vector of dimension 3
   bool parse_vec3(istringstream & iss, array<double, 3> & v) {
     iss >> v[0] >> v[1] >> v[2];
     return static_cast<bool>(iss);  // function to read a vector of dim 3
   }
 
+  // Parse a pair of integers
   bool parse_pair(istringstream & iss, array<int, 2> & v) {
     iss >> v[0] >> v[1];
     return static_cast<bool>(iss);  // function to read a vector of dim 2
   }
 
+  // Check if there is extra data in the line
   bool has_extra_data(istringstream & iss) {
     std::string dummy;
     // operator>> skips whitespace; if we can still read something, it's extra data
     return static_cast<bool>(iss >> dummy);
   }
 
+  // Error reporting function
   int config_error(string const & key, string const & line, string const & msg) {
     cerr << "Error: " << msg << " [" << key << "]\nLine: \"" << line << "\"\n";
     return -1;
   }  // error function
 
   // Handlers (braces everywhere)
-  // for each parameter, it checks thar all is correct as the statement says, its values and
+  // For each parameter, it checks that all is correct as the statement says, its values and
   // constraints
   int handle_aspect_ratio(istringstream & iss, RenderConfiguration & cfg, string const & key,
                           string const & line) {
@@ -46,6 +50,7 @@ namespace {
     return 0;
   }
 
+  // Image width handler
   int handle_image_width(istringstream & iss, RenderConfiguration & cfg, string const & key,
                          string const & line) {
     if (!(iss >> cfg.image_width)) {
@@ -57,6 +62,7 @@ namespace {
     return 0;
   }
 
+  // Gamma handler
   int handle_gamma(istringstream & iss, RenderConfiguration & cfg, string const & key,
                    string const & line) {
     if (!(iss >> cfg.gamma)) {
@@ -65,6 +71,7 @@ namespace {
     return 0;
   }
 
+  // Camera position handler
   int handle_camera_position(istringstream & iss, RenderConfiguration & cfg, string const & key,
                              string const & line) {
     if (!parse_vec3(iss, cfg.camera_position)) {
@@ -73,6 +80,7 @@ namespace {
     return 0;
   }
 
+  // Camera target handler
   int handle_camera_target(istringstream & iss, RenderConfiguration & cfg, string const & key,
                            string const & line) {
     if (!parse_vec3(iss, cfg.camera_target)) {
@@ -81,6 +89,7 @@ namespace {
     return 0;
   }
 
+  // Camera north handler
   int handle_camera_north(istringstream & iss, RenderConfiguration & cfg, string const & key,
                           string const & line) {
     if (!parse_vec3(iss, cfg.camera_north)) {
@@ -89,6 +98,7 @@ namespace {
     return 0;
   }
 
+  // Field of view handler
   int handle_field_of_view(istringstream & iss, RenderConfiguration & cfg, string const & key,
                            string const & line) {
     if (!(iss >> cfg.field_of_view)) {
@@ -100,6 +110,7 @@ namespace {
     return 0;
   }
 
+  // Samples per pixel handler
   int handle_samples_per_pixel(istringstream & iss, RenderConfiguration & cfg, string const & key,
                                string const & line) {
     if (!(iss >> cfg.samples_per_pixel)) {
@@ -111,6 +122,7 @@ namespace {
     return 0;
   }
 
+  // Max depth handler
   int handle_max_depth(istringstream & iss, RenderConfiguration & cfg, string const & key,
                        string const & line) {
     if (!(iss >> cfg.max_depth)) {
@@ -122,6 +134,7 @@ namespace {
     return 0;
   }
 
+  // Material RNG seed handler
   int handle_material_rng_seed(istringstream & iss, RenderConfiguration & cfg, string const & key,
                                string const & line) {
     if (!(iss >> cfg.material_rng_seed)) {
@@ -133,6 +146,7 @@ namespace {
     return 0;
   }
 
+  // Ray RNG seed handler
   int handle_ray_rng_seed(istringstream & iss, RenderConfiguration & cfg, string const & key,
                           string const & line) {
     if (!(iss >> cfg.ray_rng_seed)) {
@@ -144,6 +158,7 @@ namespace {
     return 0;
   }
 
+  // Background dark color handler
   int handle_background_dark_color(istringstream & iss, RenderConfiguration & cfg,
                                    string const & key, string const & line) {
     if (!parse_vec3(iss, cfg.background_dark_color)) {
@@ -157,6 +172,7 @@ namespace {
     return 0;
   }
 
+  // Background light color handler
   int handle_background_light_color(istringstream & iss, RenderConfiguration & cfg,
                                     string const & key, string const & line) {
     if (!parse_vec3(iss, cfg.background_light_color)) {

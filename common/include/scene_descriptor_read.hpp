@@ -14,7 +14,7 @@ namespace render {
     std::vector<Sphere> spheres;
     std::vector<Cylinder> cylinders;
     std::unordered_map<std::string, Material> materials;
-    RenderConfiguration config;  // <--- NUEVO campo
+    RenderConfiguration config;
   };
 
   // Load a scene from file and attach the given render configuration

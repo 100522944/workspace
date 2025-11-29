@@ -27,12 +27,12 @@ namespace render {
     return b * b - 4.0 * a * c;  // discriminant
   }
 
-  // Devuelve t >= 0 si hay intersección con la esfera, -1.0 si no.
+  // Returns t >= 0 if there is an intersection with the sphere, -1.0 otherwise.
   double evaluate_discriminant_Sphere(Ray const & ray, Sphere const & sphere) {
     Vector const rc  = ray.origin() - sphere.get_center();
     double const rad = sphere.get_radius();
 
-    // El rayo está normalizado: |D| = 1  => a = 1
+    // The ray is normalized: |D| = 1 -> a = 1
     double const b = 2.0 * rc.dot(ray.direction());
     double const c = rc.dot(rc) - rad * rad;
 
@@ -44,10 +44,10 @@ namespace render {
 
     double const tolerance         = 1e-3;
     double const sqrt_discriminant = std::sqrt(discriminant);
-    double const t1                = (-b - sqrt_discriminant) * 0.5;  // / (2*a) con a=1
+    double const t1                = (-b - sqrt_discriminant) * 0.5;  // / (2*a) with a=1
     double const t2                = (-b + sqrt_discriminant) * 0.5;
 
-    // Escoge el t positivo más cercano mayor que la tolerancia
+    // Selects the closest positive t greater than the tolerance
     if (t1 > tolerance and t1 < t2) {
       return t1;
     }
@@ -67,7 +67,7 @@ namespace render {
       Vector const dr_perp = ray.direction() - (ray.direction().dot(a_hat)) * a_hat;
       Vector const rc_perp = rc - (rc.dot(a_hat)) * a_hat;
       double const a       = dr_perp.dot(dr_perp);
-      // if the ray is parallel to the axis, 'a' is 0. No lateral intersection is possible.
+      // If the ray is parallel to the axis, 'a' is 0. No lateral intersection is possible.
       if (fabs(a) < 1e-8) {
         return -1.0;
       }
@@ -153,7 +153,7 @@ namespace render {
     return t;
   }
 
-  // MPDIFICADO PARA PROBAR
+  // Computes the normal at a point on the lateral surface of the cylinder
   Vector normal_cylinder(Vector const & point, Cylinder const & cylinder) {
     Vector const a_hat = cylinder.get_axis().normalize();  // Unit vector along the cylinder axis
     Vector const v     = point - cylinder.get_center();    // Vector from cylinder center to point
@@ -163,6 +163,7 @@ namespace render {
 
   namespace {
 
+    // BVH structures and helpers
     enum class PrimitiveKind { Sphere, Cylinder };
 
     struct PrimitiveRef {
@@ -205,6 +206,7 @@ namespace render {
       double * closest_t;
     };
 
+    // Create AABB for sphere and cylinder
     AABB make_sphere_box(Sphere const & s) {
       Vector const c = s.get_center();
       double const r = s.get_radius();
@@ -212,6 +214,7 @@ namespace render {
               Vector(c.get_x() + r, c.get_y() + r, c.get_z() + r)};
     }
 
+    // Create AABB for cylinder
     AABB make_cylinder_box(Cylinder const & c) {
       Vector const center = c.get_center();
       Vector const axis   = c.get_axis();
@@ -232,6 +235,7 @@ namespace render {
       return {Vector(min_x, min_y, min_z), Vector(max_x, max_y, max_z)};
     }
 
+    // Get AABB for a primitive
     AABB primitive_box(PrimitiveRef const & p, SceneData const & scene) {
       if (p.kind == PrimitiveKind::Sphere) {
         Sphere const & s = scene.spheres[static_cast<std::size_t>(p.index)];
@@ -241,6 +245,7 @@ namespace render {
       return make_cylinder_box(c);
     }
 
+    // Merge two AABBs into one that encompasses both
     AABB merge_boxes(AABB const & a, AABB const & b) {
       return {Vector(std::min(a.min.get_x(), b.min.get_x()), std::min(a.min.get_y(), b.min.get_y()),
                      std::min(a.min.get_z(), b.min.get_z())),
@@ -248,6 +253,7 @@ namespace render {
                      std::max(a.max.get_z(), b.max.get_z()))};
     }
 
+    // Get the bounding box for a range of primitives
     AABB range_box(BvhBuildContext const & ctx, int start, int end) {
       PrimitiveRef const & first = ctx.bvh->prims[static_cast<std::size_t>(start)];
       AABB box                   = primitive_box(first, *ctx.scene);
@@ -259,6 +265,7 @@ namespace render {
       return box;
     }
 
+    // Get the center point of a primitive
     Vector primitive_center(PrimitiveRef const & p, SceneData const & scene) {
       if (p.kind == PrimitiveKind::Sphere) {
         return scene.spheres[static_cast<std::size_t>(p.index)].get_center();
@@ -272,6 +279,7 @@ namespace render {
       double z;
     };
 
+    // Compute the extent of primitives along each axis
     Extent axis_extent(BvhBuildContext const & ctx, int start, int end) {
       double min_x = +1e30;
       double min_y = +1e30;
@@ -300,6 +308,7 @@ namespace render {
       return {max_x - min_x, max_y - min_y, max_z - min_z};
     }
 
+    // Choose the axis with the greatest extent for splitting
     int choose_split_axis(BvhBuildContext const & ctx, int start, int end) {
       Extent const ext = axis_extent(ctx, start, end);
       int axis         = 0;
@@ -316,6 +325,7 @@ namespace render {
       return axis;
     }
 
+    // Partition primitives around the median on the chosen axis
     int partition_prims(BvhBuildContext & ctx, int start, int end, int axis) {
       int const n   = end - start;
       int const mid = start + n / 2;
@@ -377,6 +387,7 @@ namespace render {
       return node_index;
     }
 
+    // Build the BVH for the scene
     void build_bvh(BvhData & data, SceneData const & scene) {
       data.prims.clear();
       data.nodes.clear();
@@ -400,6 +411,7 @@ namespace render {
       build_bvh_node(ctx, 0, static_cast<int>(data.prims.size()));
     }
 
+    // Get the BVH for the scene, building it if necessary
     BvhData & get_bvh(SceneData const & scene) {
       static BvhData data;
       bool const scene_changed = data.scene_ptr != &scene or
@@ -412,6 +424,7 @@ namespace render {
       return data;
     }
 
+    // Check if a ray intersects an axis-aligned bounding box (AABB)
     bool aabb_hit(AABB const & box, Ray const & r, double t_min, double t_max) {
       double const ox = r.origin().get_x();
       double const oy = r.origin().get_y();
@@ -450,6 +463,7 @@ namespace render {
       return t_max > t_min;
     }
 
+    // Intersect a ray with a single sphere
     bool intersect_one_sphere(BvhTraceContext & ctx, int sphere_index) {
       Sphere const & s = ctx.scene->spheres[static_cast<std::size_t>(sphere_index)];
       double const t   = evaluate_discriminant_Sphere(*ctx.ray, s);
@@ -469,6 +483,7 @@ namespace render {
       return true;
     }
 
+    // Intersect a ray with a single cylinder
     bool intersect_one_cylinder(BvhTraceContext & ctx, int cylinder_index) {
       Cylinder const & c = ctx.scene->cylinders[static_cast<std::size_t>(cylinder_index)];
 
@@ -506,6 +521,7 @@ namespace render {
       return true;
     }
 
+    // Intersect a ray with a leaf node in the BVH
     bool intersect_leaf(BvhTraceContext & ctx, BvhNode const & node) {
       bool hit_any  = false;
       int const end = node.start + node.count;
@@ -525,6 +541,7 @@ namespace render {
       return hit_any;
     }
 
+    // Recursively intersect BVH nodes
     bool intersect_bvh_node(BvhTraceContext & ctx, int node_index) {
       if (node_index < 0) {
         return false;

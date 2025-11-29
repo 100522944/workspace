@@ -28,14 +28,14 @@ namespace render {
     Vector dx, dy;
     Vector origin;
 
-    // --- Random generator ---
+    // Random number generator
     mutable std::mt19937_64 rng;
     mutable std::uniform_real_distribution<double> dist{-0.5, 0.5};
 
-    // --- Constructor ---
+    //  Constructor
     explicit Viewpoint(RenderConfiguration const & config);
 
-    // --- Methods ---
+    // Methods
     [[nodiscard]] double random_offset() const;
     [[nodiscard]] Ray generate_ray(int f, int c) const;
     [[nodiscard]] Vector sample_pixel(int f, int c, RenderConfiguration const & config) const;
