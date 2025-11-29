@@ -49,12 +49,17 @@ TEST(ViewpointTest, RandomOffsetInUnitInterval) {
   Viewpoint const vp(config);
   double const first = vp.random_offset();
   ASSERT_TRUE(std::isfinite(first));
+  EXPECT_GE(first, 0.0);
+  EXPECT_LT(first, 1.0);
 
-  // we take some more different values and check they are not constant
+  // We take some more different values and check they are within [0,1)
+  // and not all identical.
   bool seen_different = false;
   for (int i = 0; i < 20; ++i) {
     double const r = vp.random_offset();
     EXPECT_TRUE(std::isfinite(r));
+    EXPECT_GE(r, 0.0);
+    EXPECT_LT(r, 1.0);
     if (!seen_different and r != first) {
       seen_different = true;
     }
