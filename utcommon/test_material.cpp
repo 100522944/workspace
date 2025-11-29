@@ -26,7 +26,7 @@ TEST(MaterialTest, DefaultConstructorSetsReasonableDefaults) {
   EXPECT_DOUBLE_EQ(diff.get_y(), 0.0);
   EXPECT_DOUBLE_EQ(diff.get_z(), 0.0);
 
-  EXPECT_DOUBLE_EQ(m.get_refraction_index(), 0.0);
+  EXPECT_DOUBLE_EQ(m.get_refraction_index(), 1.0);
 }
 
 // Test that the delegating constructor correctly sets all properties
