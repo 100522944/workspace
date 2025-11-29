@@ -129,3 +129,68 @@ TEST(RenderImageSOA, WritesValidPPMHeaderAndFile) {
 
   fs::remove(out);
 }
+
+TEST(RenderImageAOS, InvalidOutputPathDoesNotCreateFile) {
+  auto cfg   = small_config(/*width=*/4, /*spp=*/1, /*max_depth=*/1, /*gamma=*/1.0);
+  auto scene = empty_scene();
+
+  Viewpoint const cam(cfg);
+
+  fs::path const base_dir = fs::temp_directory_path() / "nonexistent_dir_render_aos";
+  fs::remove_all(base_dir);  // ensure it does not exist
+  fs::path const out = base_dir / "image.ppm";
+
+  // Should not throw even if the file cannot be opened for writing
+  ASSERT_NO_THROW({ render_image_aos(scene, cfg, cam, out.string()); });
+
+  EXPECT_FALSE(fs::exists(out));
+  EXPECT_FALSE(fs::exists(base_dir));
+}
+
+TEST(RenderImageSOA, InvalidOutputPathDoesNotCreateFile) {
+  auto cfg   = small_config(/*width=*/4, /*spp=*/1, /*max_depth=*/1, /*gamma=*/1.0);
+  auto scene = empty_scene();
+
+  Viewpoint const cam(cfg);
+
+  fs::path const base_dir = fs::temp_directory_path() / "nonexistent_dir_render_soa";
+  fs::remove_all(base_dir);  // ensure it does not exist
+  fs::path const out = base_dir / "image.ppm";
+
+  ASSERT_NO_THROW({ render_image_soa(scene, cfg, cam, out.string()); });
+
+  EXPECT_FALSE(fs::exists(out));
+  EXPECT_FALSE(fs::exists(base_dir));
+}
+
+// Check that both implementations generate exactly the same PPM on an empty scene
+// (deterministic random seed, same background, same gamma).
+TEST(RenderImage, AOSandSOAEmptySceneProduceSameImage) {
+  auto cfg   = small_config(/*width=*/4, /*spp=*/1, /*max_depth=*/1, /*gamma=*/1.0);
+  auto scene = empty_scene();  // ensure same background config
+
+  Viewpoint const cam_aos(cfg);
+  Viewpoint const cam_soa(cfg);  // separate camera -> same RNG seed/state
+
+  auto const out_aos = temp_ppm_path("aos_consistency");
+  auto const out_soa = temp_ppm_path("soa_consistency");
+
+  ASSERT_NO_THROW({ render_image_aos(scene, cfg, cam_aos, out_aos.string()); });
+  ASSERT_NO_THROW({ render_image_soa(scene, cfg, cam_soa, out_soa.string()); });
+
+  // Read both files completely and compare contents
+  std::ifstream fa(out_aos);
+  std::ifstream fb(out_soa);
+  ASSERT_TRUE(fa.is_open());
+  ASSERT_TRUE(fb.is_open());
+
+  std::ostringstream osa;
+  std::ostringstream osb;
+  osa << fa.rdbuf();
+  osb << fb.rdbuf();
+
+  EXPECT_EQ(osa.str(), osb.str());
+
+  fs::remove(out_aos);
+  fs::remove(out_soa);
+}
