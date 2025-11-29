@@ -18,7 +18,6 @@ using ::RenderConfiguration;
 using render::load_scene_from_file;
 using render::SceneData;
 
-// --- DEFINITION MUST COME FIRST ---
 // Test Fixture for creating/deleting temporary files
 class SceneParserFileTest : public ::testing::Test {
 protected:
@@ -50,8 +49,6 @@ protected:
     }
   }
 };
-
-// --- TESTS COME AFTER THE DEFINITION ---
 
 // Test 1: The "Happy Path" - a valid scene file
 TEST_F(SceneParserFileTest, ParseValidScene) {
@@ -121,4 +118,45 @@ TEST_F(SceneParserFileTest, ThrowOnInvalidValues) {
 
   // The parser check will throw std::runtime_error
   ASSERT_THROW(load_scene_from_file(file.string(), config), std::runtime_error);
+}
+
+// Test 8: Cylinder using a missing material should also fail
+TEST_F(SceneParserFileTest, ThrowOnMissingMaterialForCylinder) {
+  std::string const content = "matte: Ground 0.8 0.8 0.8\n"
+                              // "MetalMat" is not defined
+                              "cylinder: 0 0 0 1.0 0 1 0 MetalMat\n";
+  fs::path const file = create_temp_scene_file(content);
+  ASSERT_THROW(load_scene_from_file(file.string(), config), std::runtime_error);
+}
+
+// Test 9: Extra data after a sphere definition should be rejected
+TEST_F(SceneParserFileTest, ThrowOnSphereExtraData) {
+  std::string const content = "matte: Ground 0.8 0.8 0.8\n"
+                              "sphere: 0 0 0 1.0 Ground extra\n";
+  fs::path const file       = create_temp_scene_file(content);
+  ASSERT_THROW(load_scene_from_file(file.string(), config), std::runtime_error);
+}
+
+// Test 10: Extra data after a cylinder definition should be rejected
+TEST_F(SceneParserFileTest, ThrowOnCylinderExtraData) {
+  std::string const content = "matte: Ground 0.8 0.8 0.8\n"
+                              "cylinder: 0 0 0 1.0 0 1 0 Ground extra\n";
+  fs::path const file       = create_temp_scene_file(content);
+  ASSERT_THROW(load_scene_from_file(file.string(), config), std::runtime_error);
+}
+
+// Test 11: Invalid cylinder radius (<= 0) should throw
+TEST_F(SceneParserFileTest, ThrowOnInvalidCylinderRadius) {
+  std::string const content = "matte: Ground 0.8 0.8 0.8\n"
+                              "cylinder: 0 0 0 -1.0 0 1 0 Ground\n";  // Negative radius
+  fs::path const file       = create_temp_scene_file(content);
+  ASSERT_THROW(load_scene_from_file(file.string(), config), std::runtime_error);
+}
+
+// Test 12: Loading from a non-existing file should throw immediately
+TEST_F(SceneParserFileTest, ThrowWhenSceneFileDoesNotExist) {
+  fs::path const non_existing =
+      fs::temp_directory_path() / "scene_file_that_does_not_exist_12345.txt";
+
+  ASSERT_THROW(load_scene_from_file(non_existing.string(), config), std::runtime_error);
 }
