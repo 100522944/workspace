@@ -1,14 +1,16 @@
-#!/usr/bin/env bash
-#  Functional tests for render-aos and render-soa. 
-set -euo pipefail
-
-# Paths and binaries          
+#!/bin/bash
+set -Eeuo pipefail
+export LD_LIBRARY_PATH="/opt/gcc-14/lib64${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+#  Functional tests for render-aos and render-soa.
+# Paths and binaries
 # Here we will set the names and paths of the executables to test,
 # as well as the directories for tries and output.
-ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$SLURM_SUBMIT_DIR"
+
+ROOT_DIR="$SLURM_SUBMIT_DIR"
 
 CONFIG_PRESET="default"
-BUILD_PRESET="clang-tidy-release"
+BUILD_PRESET="gcc-release"
 
 AOS_BIN="${ROOT_DIR}/out/build/${CONFIG_PRESET}/aos/Release/render-aos"
 SOA_BIN="${ROOT_DIR}/out/build/${CONFIG_PRESET}/soa/Release/render-soa"

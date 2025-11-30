@@ -1,11 +1,12 @@
-#!/usr/bin/env bash
+#!/bin/bash
+set -Eeuo pipefail
+export LD_LIBRARY_PATH="/opt/gcc-14/lib64${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+
+cd "$SLURM_SUBMIT_DIR"
 # Unit tests for common, aos and soa
+ROOT_DIR="$SLURM_SUBMIT_DIR"
 
-set -euo pipefail
-
-ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-
-# Presets definidos en CMakePresets.json (según el enunciado)
+# Presets definidos en CMakePresets.json
 CONFIG_PRESET="clang-tidy"
 BUILD_PRESET="clang-tidy-debug"
 
