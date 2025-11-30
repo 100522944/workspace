@@ -35,7 +35,7 @@ namespace render {
   // intersection
   double cylinder_base_intersection(Ray const & ray, Cylinder const & cylinder, bool upper);
 
-  // returns the normal of the cylinder in a point of its surface
+  // Returns the normal of the cylinder in a point of its surface
   Vector normal_cylinder(Vector const & point, Cylinder const & cylinder);
 
   // checks a ray intersection with all the objects of the scene. Returns true if we have an
