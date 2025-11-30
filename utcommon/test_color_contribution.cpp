@@ -1,5 +1,3 @@
-#include <gtest/gtest.h>
-
 #include "../common/include/color_contribution.hpp"
 #include "../common/include/material.hpp"
 #include "../common/include/ray.hpp"
@@ -7,6 +5,7 @@
 #include "../common/include/sphere.hpp"
 #include "../common/include/vector.hpp"
 #include <array>
+#include <gtest/gtest.h>
 
 namespace {
 
