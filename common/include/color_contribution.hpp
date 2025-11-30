@@ -19,7 +19,7 @@ namespace render {
   /// Samples a random point inside the unit sphere using the given RNG.
   ///
   /// Useful for diffuse scattering directions.
-  Vector random_in_unit_sphere(mt19937_64 & rng);
+  Vector random_in_unit_sphere(std::mt19937_64 & rng);
   /// Reflects a vector around a surface normal.
   ///
   /// \param v Incident vector.
