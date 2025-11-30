@@ -1,16 +1,12 @@
-// utaos/test_aos.cpp
-
-#include <gtest/gtest.h>
-
+#include "../common/include/render_core.hpp"
 #include <cstdio>
 #include <fstream>
+#include <gtest/gtest.h>
 #include <iostream>
 #include <sstream>
 #include <stdexcept>
 #include <string>
 #include <vector>
-
-#include "../common/include/render_core.hpp"  // declaration of render_aos_core
 
 namespace {
 

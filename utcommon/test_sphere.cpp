@@ -1,10 +1,8 @@
-#include <gtest/gtest.h>
-#include <stdexcept>
-
-// Includes for classes used by Sphere
 #include "../common/include/material.hpp"
 #include "../common/include/sphere.hpp"
 #include "../common/include/vector.hpp"
+#include <gtest/gtest.h>
+#include <stdexcept>
 
 using render::Material;
 using render::MaterialProperties;

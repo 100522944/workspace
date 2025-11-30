@@ -1,4 +1,3 @@
-// utcommon/test_render_image.cpp
 #include "../common/include/image_generation_read.hpp"
 #include "../common/include/render_image.hpp"
 #include "../common/include/scene_descriptor_read.hpp"

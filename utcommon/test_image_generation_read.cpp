@@ -1,9 +1,8 @@
+#include "../common/include/image_generation_read.hpp"
 #include <filesystem>
 #include <fstream>
 #include <gtest/gtest.h>
 #include <string>
-
-#include "../common/include/image_generation_read.hpp"  // RenderConfiguration + read_image_parameters
 
 namespace fs = std::filesystem;
 

@@ -1,16 +1,12 @@
-// utsoa/test_soa.cpp
-
-#include <gtest/gtest.h>
-
+#include "../common/include/render_core.hpp"
 #include <cstdio>
 #include <fstream>
+#include <gtest/gtest.h>
 #include <iostream>
 #include <sstream>
 #include <stdexcept>
 #include <string>
 #include <vector>
-
-#include "../common/include/render_core.hpp"  // declaration of render_soa_core
 
 namespace {
 
@@ -71,10 +67,7 @@ namespace {
 // Test fixture
 class RenderSOATest : public ::testing::Test { };
 
-// -----------------------------------------------------------------------------
 // Argument count handling
-// -----------------------------------------------------------------------------
-
 // Simulates 1 argument: only the program name.
 TEST_F(RenderSOATest, PrintsUsageOnInvalidArgCount_1) {
   std::vector<std::string> const args = {"./render_soa"};
@@ -113,10 +106,8 @@ TEST_F(RenderSOATest, PrintsUsageOnInvalidArgCount_5) {
   EXPECT_NE(output.find("Usage:"), std::string::npos);
 }
 
-// -----------------------------------------------------------------------------
 // Config read error handling
-// -----------------------------------------------------------------------------
-
+// Tests that a coniguration file that cannot be opened results in an error message.
 TEST_F(RenderSOATest, ReportsConfigReadErrorWhenPathsAreUnusable) {
   std::vector<std::string> const args = {"./render_soa", "this/path/does/not/exist.txt",
                                          "scene.txt", "output.ppm"};
@@ -129,10 +120,8 @@ TEST_F(RenderSOATest, ReportsConfigReadErrorWhenPathsAreUnusable) {
   EXPECT_NE(output.find("Error: failed to read render configuration file"), std::string::npos);
 }
 
-// -----------------------------------------------------------------------------
 // Scene read error handling
-// -----------------------------------------------------------------------------
-
+// Tests that if a scene file cannot be opened, an error is thrown.
 TEST_F(RenderSOATest, ThrowsWhenSceneFileCannotBeOpened) {
   // Small but valid config
   std::string const cfg_txt = "aspect_ratio: 16 9\n"
@@ -166,10 +155,8 @@ TEST_F(RenderSOATest, ThrowsWhenSceneFileCannotBeOpened) {
   (void) std::remove(cfg_file.c_str());
 }
 
-// -----------------------------------------------------------------------------
 // Full happy path: valid config + scene -> PPM created
-// -----------------------------------------------------------------------------
-
+// Tests that a complete valid run creates the expected PPM file.
 TEST_F(RenderSOATest, SuccessfulRunCreatesPPMFile) {
   // Small but valid config
   std::string const cfg_txt = "aspect_ratio: 1 1\n"

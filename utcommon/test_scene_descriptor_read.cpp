@@ -1,14 +1,12 @@
-#include <filesystem>  // For fs::path and file operations
-#include <fstream>     // For std::ofstream
-#include <gtest/gtest.h>
-#include <stdexcept>     // For std::runtime_error
-#include <string>        // For std::string
-#include <system_error>  // For std::error_code
-#include <vector>        // For std::vector
-
-// Include all the necessary headers for your scene
 #include "../common/include/image_generation_read.hpp"
 #include "../common/include/scene_descriptor_read.hpp"
+#include <filesystem>
+#include <fstream>
+#include <gtest/gtest.h>
+#include <stdexcept>
+#include <string>
+#include <system_error>
+#include <vector>
 
 namespace fs = std::filesystem;
 

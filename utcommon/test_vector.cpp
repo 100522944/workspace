@@ -1,9 +1,7 @@
-#include <cmath>  // For std::sqrt
+#include "../common/include/vector.hpp"
+#include <cmath>
 #include <gtest/gtest.h>
 #include <sstream>
-
-// Include the header for the code you are testing
-#include "../common/include/vector.hpp"
 
 using render::Vector;
 

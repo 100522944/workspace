@@ -1,7 +1,3 @@
-#include <cmath>
-#include <gtest/gtest.h>
-#include <string>
-
 #include "../common/include/cylinder.hpp"
 #include "../common/include/image_generation_read.hpp"
 #include "../common/include/material.hpp"
@@ -9,6 +5,9 @@
 #include "../common/include/ray_intersection.hpp"
 #include "../common/include/scene_descriptor_read.hpp"
 #include "../common/include/vector.hpp"
+#include <cmath>
+#include <gtest/gtest.h>
+#include <string>
 
 using render::Cylinder;
 using render::intersect_scene;

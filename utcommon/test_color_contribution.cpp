@@ -1,11 +1,11 @@
 #include <gtest/gtest.h>
 
-#include "../common/include/color_contribution.hpp"  // render::ray_color, render::reflect, render::refract
+#include "../common/include/color_contribution.hpp"
 #include "../common/include/material.hpp"
-#include "../common/include/ray.hpp"                    // render::Ray
-#include "../common/include/scene_descriptor_read.hpp"  // render::SceneData
+#include "../common/include/ray.hpp"
+#include "../common/include/scene_descriptor_read.hpp"
 #include "../common/include/sphere.hpp"
-#include "../common/include/vector.hpp"  // render::Vector
+#include "../common/include/vector.hpp"
 #include <array>
 
 namespace {

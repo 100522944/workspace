@@ -1,4 +1,4 @@
-#include "../common/include/image_generation_read.hpp"  // For RenderConfiguration
+#include "../common/include/image_generation_read.hpp"
 #include "../common/include/ray.hpp"
 #include "../common/include/vector.hpp"
 #include "../common/include/viewpoint.hpp"
